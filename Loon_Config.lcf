@@ -87,26 +87,26 @@ FINAL,PROXY
 
 [Remote Rule]
 # 直连优先：微信
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/WeChat.list, policy=DIRECT, tag=WeChat, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/WeChat.list, policy=DIRECT, tag=WeChat, enabled=true
 # Apple 分流（原 loon.103516.xyz 已失效，替换为 Repcz/Tool）
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Apple.list, policy=Apple, tag=Apple, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Apple.list, policy=Apple, tag=Apple, enabled=true
 # AI + TikTok + Crypto（原 loon.103516.xyz 已失效，参考 iBL3ND 合并至 Ai-Tk-Crypto 组）
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/AI.list, policy=Ai-Tk-Crypto, tag=AI, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/TikTok.list, policy=Ai-Tk-Crypto, tag=TikTok, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Crypto.list, policy=Ai-Tk-Crypto, tag=Crypto, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/AI.list, policy=Ai-Tk-Crypto, tag=AI, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/TikTok.list, policy=Ai-Tk-Crypto, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Crypto.list, policy=Ai-Tk-Crypto, tag=Crypto, enabled=true
 # 常用海外服务（统一使用稳定 GitHub 源 Repcz/Tool + rule.kelee.one）
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Telegram.list, policy=Telegram, tag=Telegram, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Github.list, policy=GitHub, tag=GitHub, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Google.list, policy=Google, tag=Google, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Microsoft.list, policy=Microsoft, tag=Microsoft, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Twitter.list, policy=X, tag=X, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/YouTube.list, policy=YouTube, tag=YouTube, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Proxy.list, policy=PROXY, tag=Global, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Telegram.list, policy=Telegram, tag=Telegram, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Github.list, policy=GitHub, tag=GitHub, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Google.list, policy=Google, tag=Google, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Microsoft.list, policy=Microsoft, tag=Microsoft, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Twitter.list, policy=X, tag=X, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/YouTube.list, policy=YouTube, tag=YouTube, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/Proxy.list, policy=PROXY, tag=Global, enabled=true
 # 国内与局域网直连（参考 iBL3ND）
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaMax/ChinaMax.list, policy=DIRECT, tag=ChinaMax, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaIPs/ChinaIPs.list, policy=DIRECT, tag=ChinaIPs, enabled=true
 https://raw.githubusercontent.com/IBL3ND/rule/refs/heads/main/LAN.list, policy=DIRECT, tag=LAN, enabled=true
-https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/FILTER_REGION.list, policy=DIRECT, tag=CN REGION, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/X/Loon/Rules/FILTER_REGION.list, policy=DIRECT, tag=CN REGION, enabled=true
 
 [Host]
 iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
