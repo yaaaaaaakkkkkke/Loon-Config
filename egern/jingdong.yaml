@@ -1,0 +1,30 @@
+name: 京东去广告
+description: 京东去广告，规则参考可莉（KeLee）去广告插件并按个人使用调整，后续抓包增补
+author: chou
+icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/JingDong.png
+rules:
+- url_regex:
+    match: ^https?://m\.360buyimg\.com/mobilecms/s1125x2436_jfs/
+    policy: REJECT
+- url_regex:
+    match: ^http://\w{32}\.jddebug\.com/diagnose\?
+    policy: REJECT
+map_locals:
+- match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+body_rewrites:
+- response_jq:
+    match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig
+    filter: (if (getpath(["data", "JDMessage", "socketmonitor"]) | type == "object" and has("isSocketEstablishedAhead")) then setpath(["data", "JDMessage", "socketmonitor", "isSocketEstablishedAhead"]; 0) else . end) | (if (getpath(["data", "JDMessage", "socketmonitor"]) | type == "object" and has("isSocketReport")) then setpath(["data", "JDMessage", "socketmonitor", "isSocketReport"]; 0) else . end) | (if (getpath(["data", "JDHttpToolKit", "httpdns"]) | type == "object" and has("httpdns")) then setpath(["data", "JDHttpToolKit", "httpdns", "httpdns"]; 0) else . end)
+scriptings:
+- http_response:
+    name: 移除京东广告
+    match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)
+    script_url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Script/JD_remove_ads.js
+    body_required: true
+mitm:
+  hostnames:
+  - api.m.jd.com

@@ -1,0 +1,27 @@
+name: 滴答出行去广告
+description: 滴答出行去广告，规则参考 fmz200 广告拦截合集并按个人使用调整，后续抓包增补
+author: chou
+icon: https://icon.pp.cn/fs08/2026/05/13/9/110_7be165446b101bcfa01a24a409195473_con.png
+map_locals:
+- match: (?i)^https?://capis(-\d)?\.didapinche\.com/adbase
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://capis(-\d)?\.didapinche\.com/ad/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://capis(-?\w*)?\.didapinche\.com/publish/api/upgrade
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://www\.didapinche\.com/app/adstat/
+  status_code: 200
+  body: ''
+mitm:
+  hostnames:
+  - capis*.didapinche.com
+  - www.didapinche.com
