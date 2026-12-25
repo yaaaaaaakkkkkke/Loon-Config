@@ -1,16 +1,16 @@
 #!name=滴答出行去广告
-#!desc=滴答出行 个人去广告插件，规则与脚本通过抓包分析逐步添加
+#!desc=滴答出行去广告，规则参考 fmz200 广告拦截合集并按个人使用调整，后续抓包增补
 #!author=chou
 #!icon=https://icon.pp.cn/fs08/2026/05/13/9/110_7be165446b101bcfa01a24a409195473_con.png
 #!date=2026-12-25
 
-[Rule]
-# 抓包确认的滴答出行广告域名在此添加
+# 规则参考：fmz200/wool_scripts 广告拦截合集中滴答出行相关条目，个人使用，后续按抓包结果增改
 
 [Rewrite]
-# 抓包确认的滴答出行广告接口在此添加
+request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase/i then reject(404)
+request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\//i then reject(404)
+request if ${url} ~= /^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/www\.didapinche\.com\/app\/adstat\//i then reject(200)
 
-[Script]
-# 需要改响应内容的滴答出行接口在此添加脚本
-
-# [MITM] 抓包确认域名后添加 hostname
+[MitM]
+hostname = capis*.didapinche.com, www.didapinche.com
