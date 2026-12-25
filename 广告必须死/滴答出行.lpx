@@ -7,8 +7,9 @@
 # 规则参考：fmz200/wool_scripts 广告拦截合集中滴答出行相关条目，个人使用，后续按抓包结果增改
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase/i then reject(404)
-request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\//i then reject(404)
+# 抓包调整 2026-12-25：adbase 接口改软拦截（返回空数据），硬拒绝会导致「我的」页面弹网络连接错误
+request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/adbase/i then reject_dict(200)
+request if ${url} ~= /^https?:\/\/capis(-\d)?\.didapinche\.com\/ad\//i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/capis(-?\w*)?\.didapinche\.com\/publish\/api\/upgrade/i then reject_dict(200)
 request if ${url} ~= /^https?:\/\/www\.didapinche\.com\/app\/adstat\//i then reject(200)
 
