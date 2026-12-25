@@ -138,6 +138,13 @@ https://hub.kelee.one/plugins/smzdm_remove_ads.lpx, enabled=true
 https://hub.kelee.one/plugins/MailMaster_remove_ads.lpx, enabled=true
 https://hub.kelee.one/plugins/XiaomiSpeaker_remove_ads.lpx, enabled=true
 https://axhani.pages.dev/refs/heads/main/Loon/Plugin/PingMe.plugin, enabled=true
+https://hub.kelee.one/plugins/AppleWeatherEnhancer.lpx, enabled=true
+https://hub.kelee.one/plugins/PinDuoDuo_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/Taobao_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/Beike_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/DingdongMaicai_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin, enabled=false
+https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list, enabled=false
 
 [MITM]
 # 说明：不写 ca-p12 / ca-passphrase 两行。
