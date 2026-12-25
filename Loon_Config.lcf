@@ -1,103 +1,112 @@
 # Loon 配置文件
-# 描述：地区分组 + 增强 US 匹配（英文缩写/机场码/城市/emoji），保留兜底组防漏。
-#       分流策略参考 iBL3ND(Egern)，结构风格参考 sooyaaabo(LoonLab)。
-# 参考: https://github.com/IBL3ND/Egern  |  https://github.com/sooyaaabo/LoonLab
-# 版本: 3.0.2（快速故障判定 + 接口绑定优化）
+# 描述：精简 6 地区手动策略（香港/台湾/日本/韩国/新加坡/美国）+ 手动选择全部节点。
+#       结构参考 iKeLee 手动配置，分流策略参考 iBL3ND(Egern) + Repcz/Tool，全部规则源去除了失效的 loon.103516.xyz。
+# 参考: https://github.com/luestr/ProxyResource  |  https://github.com/IBL3ND/Egern  |  https://github.com/Repcz/Tool
+# 版本: 4.0.0（6 地区精简版 + 替换 loon.103516.xyz 规则与插件源 + Tailscale 直连）
 
 [General]
-ip-mode = ipv4-only
+ip-mode = v4-only
 ipv6-vif = off
-# UDP DNS 兜底：DoH 长连接过夜失效时靠它救回来，所以 system（过夜可能失效）垫底
-dns-server = 223.5.5.5,119.29.29.29,223.6.6.6,system
-# 只留大陆直连可达的 DoH；cloudflare-dns.com / dns.google 在大陆被墙，
-# Loon 的 DNS 是本地直连发出的（不走节点），这两条会反复超时拖垮解析
+# UDP DNS 兜底：system 放前，国内公共 DNS 兜底
+dns-server = system,223.5.5.5,119.29.29.29,223.6.6.6
+# 仅保留大陆直连可达的 DoH
 doh-server = https://doh.pub/dns-query,https://dns.alidns.com/dns-query
-# 关键：劫持所有裸 UDP/53 查询进 Loon 的 DNS 处理器。
-# 缺这行时，硬编码 DNS（8.8.8.8 等）会绕出去问系统 DNS，过夜失效即解析失败；
-# 而且这些 UDP 会走节点转发，配合 udp-fallback-mode = REJECT 直接被拒。
+# 劫持裸 UDP/53 进 Loon DNS 处理器
 hijack-dns = *:53
-# 系统服务/会缓存 Fake IP 的域名返回真实 IP，避免隔夜反查表失效
+# 系统服务返回真实 IP，避免隔夜 Fake-IP 反查失效
 real-ip = *.apple.com,*.icloud.com
+allow-wifi-access = true
+wifi-access-http-port = 7222
+wifi-access-socks5-port = 7221
 test-timeout = 3
-interface-mode = Performace
+interface-mode = auto
 domain-reject-mode = DNS
-dns-reject-mode = LOOPBACKIP
+dns-reject-mode = LoopbackIP
 sni-sniffing = true
 disable-stun = true
 udp-fallback-mode = REJECT
 disconnect-on-policy-change = false
-# 必须是 generate_204（官方文档：建议使用可直连访问的 URL）。
-# www.qq.com 返回 200 + 整页 HTML，网络可用性判定不准，会拖长"假死期"
 internet-test-url = http://wifi.vivo.com.cn/generate_204
 proxy-test-url = https://connectivitycheck.gstatic.com/generate_204
 resource-parser = https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-parser.loon.min.js
-geoip-url = https://github.com/xream/geoip/releases/latest/download/ipinfo.country.mmdb
-ipasn-url = https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-ASN.mmdb
-skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local
-bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+geoip-url = https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-City.mmdb
+ipasn-url = https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-ASN.mmdb
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlynatics.com
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
 
 [Proxy]
+ios = tailscale,allow-inbound=true,block-quic=false
 
 
 [Remote Proxy]
+misub = https://sb.laotou.cyou/0e0e40b87e300db3e422ac459f392634/download/Loon?target=Loon,parser-enabled = true,udp=true,block-quic=true,fast-open=default,vmess-aead=default,skip-cert-verify=true,enabled=true,flexible-sni=false
 
 
 [Remote Filter]
-Sub-ALL = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
-Sub-HK = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|港|(\b(HK|HKG|Hong ?Kong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-Sub-JP = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|东京|大阪|(\b(JP|JPN|Japan|Tokyo|Osaka)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-Sub-KR = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|首尔|(\b(KR|KOR|Korea|Seoul)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-Sub-SG = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮城|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-Sub-US = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|(\b(US|USA|United ?States|America|American|Los ?Angeles|San ?Jose|Seattle|Dallas|Chicago|New ?York|Phoenix|Portland|Fremont|Silicon ?Valley|Las ?Vegas|LAX|SJC|SEA|ORD|JFK|DFW|PHX)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
-Sub-RA = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)🇭🇰|🇯🇵|🇰🇷|🇸🇬|🇺🇸|香港|日本|韩国|新加坡|美国|群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|回国|校园|游戏|🎮|(\b(HK|HKG|Hong|JP|JPN|Japan|KR|KOR|Korea|SG|SGP|Singapore|US|USA|United|America|Los|San|Seattle|Dallas|Chicago|Phoenix|Portland|Fremont|LAX|SJC|SEA|ORD|JFK|DFW|PHX|USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+全部节点 = NameRegex, FilterKey = "^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|好友|失联|总计|重置|重新|设置|余额|账单|充值|续费|套餐|剩余|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+香港节点 = NameRegex, FilterKey = "^(?=.*((?i)🇭🇰|香港|港|(\b(HK|HKG|Hong ?Kong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+台湾节点 = NameRegex, FilterKey = "^(?=.*((?i)🇹🇼|台湾|台|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点 = NameRegex, FilterKey = "^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan|Tokyo|Osaka)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+韩国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea|Seoul)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+新国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点 = NameRegex, FilterKey = "^(?=.*((?i)🇺🇸|美国|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|纽约|(\b(US|USA|United ?States|America|American|Los ?Angeles|San ?Jose|Seattle|Dallas|Chicago|New ?York|Phoenix|Portland|Fremont|Silicon ?Valley|Las ?Vegas|LAX|SJC|SEA|ORD|JFK|DFW|PHX)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
 
 [Proxy Group]
-PROXY = select,时延优选,故障转移,手动选择,Hong Kong,Japan,South Korea,Singapore,United States,Rare Areas,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Select.png
-手动选择 = select,DIRECT,Hong Kong,Japan,South Korea,Singapore,United States,Rare Areas,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Static.png
-时延优选 = url-test,Hong Kong,Japan,South Korea,Singapore,United States,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/UrlTest.png
-故障转移 = fallback,Hong Kong,Japan,South Korea,Singapore,United States,interval = 300,max-timeout = 1500,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Fallback.png
-Hong Kong = url-test,Sub-HK,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/HongKong.png
-Japan = url-test,Sub-JP,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/Japan.png
-South Korea = url-test,Sub-KR,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/SouthKorea.png
-Singapore = url-test,Sub-SG,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/Singapore.png
-United States = url-test,Sub-US,interval = 300,tolerance = 50,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/UnitedStates.png
-Rare Areas = select,Sub-RA,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/UnitedNations.png
-Apple = select,DIRECT,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Apple-02.png
-AI = select,Japan,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Anthropic.png
-TikTok = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/TikTok-02.png
-CryptoCurrency = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,Rare Areas,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Bitcoin-02.png
-Telegram = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Telegram-01.png
-GitHub = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/GitHub-02.png
-Google = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png
-Microsoft = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Microsoft.png
-YouTube = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png
-X = select,PROXY,Hong Kong,Japan,South Korea,Singapore,United States,img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Twitter-02.png
+# 总出口与手选策略组
+PROXY = select, 香港节点组, 日本节点组, 台湾节点组, 新国节点组, 美国节点组, 韩国节点组, 手动选择, DIRECT, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Select.png
+手动选择 = select, 全部节点, DIRECT, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Other/Network.png
+Ai-Tk-Crypto = select, 日本节点组, 新国节点组, 美国节点组, 台湾节点组, 韩国节点组, 手动选择, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Anthropic.png
+# 6 地区手动策略组（仅保留香港/台湾/日本/韩国/新加坡/美国）
+香港节点组 = select, 香港节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/HongKong.png
+台湾节点组 = select, 台湾节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/Taiwan.png
+日本节点组 = select, 日本节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/Japan.png
+韩国节点组 = select, 韩国节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/SouthKorea.png
+新国节点组 = select, 新国节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/Singapore.png
+美国节点组 = select, 美国节点, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/Flag/UnitedStates.png
+# 常用应用分流策略组
+Apple = select, DIRECT, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Apple-02.png
+Telegram = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Telegram-01.png
+GitHub = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/GitHub-02.png
+Google = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Google.png
+Microsoft = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Microsoft.png
+YouTube = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/YouTube.png
+X = select, PROXY, 香港节点组, 台湾节点组, 日本节点组, 韩国节点组, 新国节点组, 美国节点组, img-url = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/Twitter-02.png
 
 [Proxy Chain]
 
 
 [Rule]
+# Tailscale 控制面直连，避免与内嵌 Tailscale 节点形成回环
+DOMAIN-SUFFIX,tailscale.com,DIRECT
+DOMAIN-SUFFIX,tailscale.io,DIRECT
+DOMAIN-SUFFIX,tailscale.net,DIRECT
+DOMAIN-SUFFIX,ts.net,DIRECT
 FINAL,PROXY
 # Type:DOMAIN-SUFFIX,DOMAIN,DOMAIN-KEYWORD,IP-CIDR,IP-CIDR6,IP-ASN
 # 请勿修改 CN REGION 规则的排序甚至删除
 
 [Remote Rule]
-https://rule.kelee.one/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat, enabled=true
-https://loon.103516.xyz/Rule/Apple.lsr, policy=Apple, tag=Apple, enabled=true
-https://loon.103516.xyz/Rule/AI.lsr, policy=AI, tag=AI, enabled=true
-https://loon.103516.xyz/Rule/TikTok.lsr, policy=TikTok, tag=TikTok, enabled=true
-https://loon.103516.xyz/Rule/CryptoCurrency.lsr, policy=CryptoCurrency, tag=CryptoCurrency, enabled=true
-https://rule.kelee.one/Loon/Telegram.lsr, policy=Telegram, tag=Telegram, enabled=true
-https://rule.kelee.one/Loon/GitHub.lsr, policy=GitHub, tag=GitHub, enabled=true
-https://rule.kelee.one/Loon/Google.lsr, policy=Google, tag=Google, enabled=true
-https://rule.kelee.one/Loon/Microsoft.lsr, policy=Microsoft, tag=Microsoft, enabled=true
-https://rule.kelee.one/Loon/Twitter.lsr, policy=X, tag=X, enabled=true
-https://rule.kelee.one/Loon/YouTube.lsr, policy=YouTube, tag=YouTube, enabled=true
-https://rule.kelee.one/Loon/Global.lsr, policy=PROXY, tag=Global, enabled=true
+# 直连优先：微信
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/WeChat.list, policy=DIRECT, tag=WeChat, enabled=true
+# Apple 分流（原 loon.103516.xyz 已失效，替换为 Repcz/Tool）
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Apple.list, policy=Apple, tag=Apple, enabled=true
+# AI + TikTok + Crypto（原 loon.103516.xyz 已失效，参考 iBL3ND 合并至 Ai-Tk-Crypto 组）
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/AI.list, policy=Ai-Tk-Crypto, tag=AI, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/TikTok.list, policy=Ai-Tk-Crypto, tag=TikTok, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Crypto.list, policy=Ai-Tk-Crypto, tag=Crypto, enabled=true
+# 常用海外服务（统一使用稳定 GitHub 源 Repcz/Tool + rule.kelee.one）
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Telegram.list, policy=Telegram, tag=Telegram, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Github.list, policy=GitHub, tag=GitHub, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Google.list, policy=Google, tag=Google, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Microsoft.list, policy=Microsoft, tag=Microsoft, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Twitter.list, policy=X, tag=X, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/YouTube.list, policy=YouTube, tag=YouTube, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/Proxy.list, policy=PROXY, tag=Global, enabled=true
+# 国内与局域网直连（参考 iBL3ND）
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaMax/ChinaMax.list, policy=DIRECT, tag=ChinaMax, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/ChinaIPs/ChinaIPs.list, policy=DIRECT, tag=ChinaIPs, enabled=true
 https://raw.githubusercontent.com/IBL3ND/rule/refs/heads/main/LAN.list, policy=DIRECT, tag=LAN, enabled=true
-https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+https://raw.githubusercontent.com/Repcz/Tool/Loon/Rules/FILTER_REGION.list, policy=DIRECT, tag=CN REGION, enabled=true
 
 [Host]
 iosapps.itunes.apple.com = iosapps.itunes.apple.com.download.ks-cdn.com
@@ -114,24 +123,20 @@ updates.g.aaplimg.com = updates.cdn-apple.com.download.ks-cdn.com
 
 
 [Plugin]
-https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
-https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
-https://loon.103516.xyz/Plugin/Sub-Store.lpx, policy=故障转移, enabled=true
-https://loon.103516.xyz/Plugin/BoxJs.lpx, policy=故障转移, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Taobao_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/FleaMarket_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Amap_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/DidaPincheTaxi_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/AppleWeatherEnhancer.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Beike_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/DingdongMaicai_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/JD_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/PinDuoDuo_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/smzdm_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/MailMaster_remove_ads.lpx, enabled=true
-https://kelee.one/Tool/Loon/Lpx/XiaomiSpeaker_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://hub.kelee.one/plugins/BlockAdvertisers.lpx, pin=true, enabled=true
+https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin, policy=PROXY, enabled=true
+https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin, policy=PROXY, enabled=true
+https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.loon.plugin, policy=PROXY, enabled=true
+https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx, enabled=true
+https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx, enabled=true
+https://hub.kelee.one/plugins/FleaMarket_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/Amap_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/DidaPincheTaxi_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/JD_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/smzdm_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/MailMaster_remove_ads.lpx, enabled=true
+https://hub.kelee.one/plugins/XiaomiSpeaker_remove_ads.lpx, enabled=true
 https://axhani.pages.dev/refs/heads/main/Loon/Plugin/PingMe.plugin, enabled=true
 
 [MITM]
