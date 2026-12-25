@@ -1,16 +1,21 @@
 #!name=京东去广告
-#!desc=京东 个人去广告插件，规则与脚本通过抓包分析逐步添加
+#!desc=京东去广告，规则参考可莉（KeLee）去广告插件并按个人使用调整，后续抓包增补
 #!author=chou
 #!icon=https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/JingDong.png
 #!date=2026-12-25
 
+# 规则参考：可莉 KeLee 京东去广告插件，个人使用，后续按抓包结果增改
+
 [Rule]
-# 抓包确认的京东广告域名在此添加
+URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 
 [Rewrite]
-# 抓包确认的京东广告接口在此添加
+request if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])/i then reject_dict(200)
+
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.replace(["data.JDMessage.socketmonitor.isSocketEstablishedAhead", "data.JDMessage.socketmonitor.isSocketReport", "data.JDHttpToolKit.httpdns.httpdns"], [0, 0, 0])
 
 [Script]
-# 需要改响应内容的京东接口在此添加脚本
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)/i then script("https://github.com/Moli-X/Tool/raw/X/Loon/Plugin/Kelee/Script/JD_remove_ads.js") with tag="移除京东广告", requires_body=true
 
-# [MITM] 抓包确认域名后添加 hostname
+[MitM]
+hostname=api.m.jd.com
