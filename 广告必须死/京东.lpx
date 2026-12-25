@@ -7,6 +7,8 @@
 # 规则参考：可莉 KeLee 京东去广告插件，个人使用，后续按抓包结果增改
 
 [Rule]
+# 抓包补充 2026-12-25：开屏全屏广告图（mobilecms 1125x2436），脚本过滤后仍从缓存配置下载
+URL-REGEX, "^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/", REJECT
 URL-REGEX, "^http:\/\/\w{32}\.jddebug\.com\/diagnose\?", REJECT
 
 [Rewrite]
