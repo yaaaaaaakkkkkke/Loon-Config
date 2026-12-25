@@ -6,6 +6,13 @@
 
 # 规则参考：可莉 KeLee 闲鱼去广告插件，个人使用，后续按抓包结果增改
 
+[Rule]
+# 抓包放行 2026-12-25：「浏览商城有奖」任务页依赖阿里妈妈广告域名，被广告平台拦截器拦掉会白屏
+DOMAIN,df.tanx.com,DIRECT
+DOMAIN,wgo.mmstat.com,DIRECT
+DOMAIN,gm.mmstat.com,DIRECT
+DOMAIN,log.mmstat.com,DIRECT
+
 [Rewrite]
 request if ${url} ~= /^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads\//i then reject_dict(200)
 
