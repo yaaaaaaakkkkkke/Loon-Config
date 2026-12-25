@@ -1,6 +1,7 @@
 #!name=小猿AI去广告
 #!desc=小猿AI 个人去广告插件，规则与脚本通过抓包分析逐步添加
 #!author=chou
+#!icon=https://icon.pp.cn/fs08/2026/04/03/8/110_42246f9006e05bb07a40ca8a86f4a456_con.png
 #!date=2026-12-25
 
 [Rule]

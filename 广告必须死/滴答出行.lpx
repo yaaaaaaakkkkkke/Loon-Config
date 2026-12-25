@@ -1,6 +1,7 @@
 #!name=滴答出行去广告
 #!desc=滴答出行 个人去广告插件，规则与脚本通过抓包分析逐步添加
 #!author=chou
+#!icon=https://icon.pp.cn/fs08/2026/05/13/9/110_7be165446b101bcfa01a24a409195473_con.png
 #!date=2026-12-25
 
 [Rule]
