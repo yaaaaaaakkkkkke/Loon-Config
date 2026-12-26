@@ -1,6 +1,6 @@
 name: 可莉广告过滤器
 description: 可莉自用的广告过滤器（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/other/KeLee.png
 rules:
 - domain:

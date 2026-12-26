@@ -1,6 +1,6 @@
 name: 小米音箱去广告
 description: 移除开屏广告、应用内横幅广告及弹窗广告。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/app/XiaomiSpeaker.png
 map_locals:
 - match: (?i)^https://marketing-aibox\.v\.mitvos\.com/advertise/

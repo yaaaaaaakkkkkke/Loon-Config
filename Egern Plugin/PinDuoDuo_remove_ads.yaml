@@ -1,6 +1,6 @@
 name: 拼多多去广告
 description: 移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/app/PinDuoDuo.png
 rules:
 - and:

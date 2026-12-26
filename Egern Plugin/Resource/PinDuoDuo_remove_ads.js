@@ -7,20 +7,6 @@ Egern 版：由 Loon 插件 Resource/PinDuoDuo_remove_ads.js 移植（$response.
 export default async function (ctx) {
   let body = (await ctx.response.text()) || "";
 
-  // 原插件用内网 Gitea 上的去广告 chunk 替换拼多多页面引用的 9410 chunk。
-  // 该文件未随仓库备份，如无自建源可忽略此行（替换后 404 不影响其余清理逻辑）。
-  const oldChunk = "https://pfile.pddpic.com/mdkd/mdkd/_next/static/chunks/9410-b8806e870a26db7d.js";
-  const newChunk = "http://10.0.0.5:3100/isous/ProxyResource/raw/branch/main/Resource/JavaScript/PinDuoDuo/9410-b8806e870a26db7d.js";
-
-  function replaceAllText(text, from, to) {
-    let pos = text.indexOf(from);
-    while (pos !== -1) {
-      text = text.slice(0, pos) + to + text.slice(pos + from.length);
-      pos = text.indexOf(from, pos + to.length);
-    }
-    return text;
-  }
-
   function removeGifContainer(html) {
     const marker = "index_gif-container";
     let pos = html.indexOf(marker);
@@ -99,7 +85,6 @@ export default async function (ctx) {
     }
   }
 
-  body = replaceAllText(body, oldChunk, newChunk);
   body = removeGifContainer(body);
   body = trimNextData(body);
 

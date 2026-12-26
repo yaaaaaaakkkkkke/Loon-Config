@@ -1,6 +1,6 @@
 name: 网易邮箱大师去广告
 description: 移除网易邮箱大师开屏广告、签到任务提醒，精简侧拉抽屉和我的页面。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/app/MailMaster.png
 map_locals:
 - match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$

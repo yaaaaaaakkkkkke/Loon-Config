@@ -1,6 +1,6 @@
 name: 叮咚买菜去广告
 description: 移除开屏广告、弹窗推广、搜索推荐、信息流广告、悬浮广告、各页面购物推荐、精简我的页面，移除底栏和各页面AI入口。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/app/DingdongMaicai.png
 rules:
 - domain:

@@ -1,6 +1,6 @@
 name: 闲鱼去广告
 description: 闲鱼去广告，规则参考可莉（KeLee）去广告插件并按个人使用调整，后续抓包增补
-author: chou
+author: Loon-Config
 icon: https://cdn.jsdelivr.net/gh/sooyaaabo/IconLibrary@main/App/Goofish.png
 rules:
 - domain:

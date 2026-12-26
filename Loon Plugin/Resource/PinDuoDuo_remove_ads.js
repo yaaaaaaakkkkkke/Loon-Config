@@ -4,18 +4,6 @@ https://t.me/ibilibili
 */
 let body = $response.body || "";
 
-const oldChunk = "https://pfile.pddpic.com/mdkd/mdkd/_next/static/chunks/9410-b8806e870a26db7d.js";
-const newChunk = "http://10.0.0.5:3100/isous/ProxyResource/raw/branch/main/Resource/JavaScript/PinDuoDuo/9410-b8806e870a26db7d.js";
-
-function replaceAllText(text, from, to) {
-  let pos = text.indexOf(from);
-  while (pos !== -1) {
-    text = text.slice(0, pos) + to + text.slice(pos + from.length);
-    pos = text.indexOf(from, pos + to.length);
-  }
-  return text;
-}
-
 function removeGifContainer(html) {
   const marker = "index_gif-container";
   let pos = html.indexOf(marker);
@@ -94,7 +82,6 @@ function trimNextData(html) {
   }
 }
 
-body = replaceAllText(body, oldChunk, newChunk);
 body = removeGifContainer(body);
 body = trimNextData(body);
 

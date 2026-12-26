@@ -1,6 +1,6 @@
 name: 什么值得买去广告
 description: 移除开屏广告、信息流广告、各类横幅广告、搜索页广告、文章内广告，移除活动皮肤、精简我的页面。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/app/smzdm.png
 rules:
 - domain:

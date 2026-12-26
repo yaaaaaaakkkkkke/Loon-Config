@@ -1,6 +1,6 @@
 name: HTTPDNS拦截器
 description: 此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。（转自可莉 KeLee 去广告插件）
-author: chou
+author: Loon-Config
 icon: https://hub.kelee.one/icons/other/HTTPDNS.png
 rules:
 - domain_keyword:

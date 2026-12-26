@@ -1,9 +1,16 @@
 # Loon-Config
 
-个人 Loon 配置文件。
+Loon / Egern 代理配置仓库。
 
 - **结构风格**参考 [sooyaaabo/LoonLab](https://github.com/sooyaaabo/LoonLab)（分区 `.lcf`、按地区旗帜分组、远程规则/插件）。
 - **分流策略**参考 [IBL3ND/Egern](https://github.com/IBL3ND/Egern)：DNS 上游、GeoIP/ASN 数据源、国内直连规则集（ChinaMax / ChinaIPs）、LAN 域间路由。
+
+## 配置文件
+
+| 客户端 | 文件 | 说明 |
+|---|---|---|
+| Loon | `Loon_Config.lcf` | 主配置（插件见 `Loon Plugin/`） |
+| Egern | `Egern_Config.yaml` | 主配置，已内置 `Egern Plugin/` 去广告模块 |
 
 ## 订阅链接
 
@@ -12,16 +19,16 @@ Loon：
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Loon_Config.lcf
 ```
 
-Egern（精简主配置，内置去广告插件）：
+Egern：
 ```
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern_Config.yaml
 ```
 
 ## 使用说明
 
-1. Loon → 配置 → 使用上方链接导入。
-2. `[Remote Filter]` 已按地区（香港/台湾/日本/韩国/新加坡/美国/冷门地区）自动分组节点，导入订阅后自动归类。
+1. Loon → 配置 → 使用上方链接导入；Egern → 配置 → 使用 URL 导入。
+2. Loon 的 `[Remote Filter]` 按地区（香港/台湾/日本/韩国/新加坡/美国）自动分组节点。
 3. 图标库来自 [sooyaaabo/IconLibrary](https://github.com/sooyaaabo/IconLibrary)。
-4. `[MITM]` 默认留空，按需自行填写 hostname 与证书。
+4. `[MITM]` 不内置证书，按需自行配置 hostname 与证书。
 
-> 仅供个人学习参考。
+> 仅供学习参考，规则与脚本版权归原作者。
