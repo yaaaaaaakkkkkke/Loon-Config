@@ -7,8 +7,14 @@
 
 ## 订阅链接
 
+Loon：
 ```
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Loon_Config.lcf
+```
+
+Egern（精简主配置，内置去广告插件）：
+```
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern_Config.yaml
 ```
 
 ## 使用说明

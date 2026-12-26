@@ -1,0 +1,3114 @@
+# Egern 主配置（精简版 · 内置去广告插件）
+# 骨架来自 IBL3ND/Egern 的 iBL3ND-DNS.yaml；分流与策略组对应仓库 Loon_Config.lcf
+#   地区：香港/日本/台湾/韩国/新国/美国 6 组（smart 自动筛节点）+ 手动选择 + PROXY
+#   应用组：Apple / Telegram / GitHub / Google / Microsoft / YouTube / X / Ai-Tk-Crypto
+#   规则集：Repcz/Tool X branch 的 Egern 原生规则集（与 Loon 用的同一套 Repcz 规则源）
+# 内置插件：Egern Plugin/ 下 15 个去广告模块已全部内联（rules/url_rewrites/map_locals/body_rewrites/scriptings/mitm），
+#   不再需要单独订阅模块；若以后改插件，需重新生成本文件。
+# 仅在工具模块保留 3 个外链模块：Sub-Store / BoxJs / ScriptHub。
+# 更新：2026-12-26
+#
+# 订阅/导入：Egern → 配置 → 使用 URL 导入本文件
+#
+ipv6: false
+allow_external_connections: true
+vif_only: true
+block_quic: true
+close_connections_on_policy_change: false
+hide_vpn_icon: false
+geoip_db_url: https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-City.mmdb
+asn_db_url: https://github.com/IBL3ND/rule/releases/download/geoip/GeoLite2-ASN.mmdb
+proxy_latency_test_url: https://connectivitycheck.gstatic.com/generate_204
+direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
+compat_route: false
+include_all_networks: false
+include_apns: false
+hijack_dns:
+- '*:53'
+bypass_tunnel_proxy:
+- 127.0.0.0/8
+- 10.0.0.0/8
+- 172.16.0.0/12
+- 192.168.0.0/16
+- 169.254.0.0/16
+- 100.64.0.0/10
+- '*.local'
+- localhost
+real_ip_domains:
+- '*.apple.com'
+- '*.icloud.com'
+dns:
+  bootstrap:
+  - system
+  upstreams:
+    Domestic-DNS:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
+    Proxy-DNS:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  forward:
+  - proxy_rule_set:
+      match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/ChinaDomain.yaml
+      value: Domestic-DNS
+  - domain_wildcard:
+      match: '*'
+      value: Proxy-DNS
+  hosts:
+    dns.alidns.com: 223.5.5.5
+    doh.pub: 1.12.12.12
+    iosapps.itunes.apple.com: iosapps.itunes.apple.com.download.ks-cdn.com
+    updates.cdn-apple.com: updates.cdn-apple.com.download.ks-cdn.com
+    updates.g.aaplimg.com: updates.cdn-apple.com.download.ks-cdn.com
+  proxy_nameservers:
+  - 223.5.5.5
+  - 119.29.29.29
+policy_groups:
+- select:
+    name: PROXY
+    policies:
+    - 手动选择
+    - DIRECT
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: 手动选择
+    policies: []
+    flatten: true
+    filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
+- smart:
+    name: 香港节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇭🇰|Hong Kong|Hong|(?<![A-Za-z])HK(?![A-Za-z])|(?<![A-Za-z])HKG(?![A-Za-z])|香港
+- smart:
+    name: 日本节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇯🇵|日本|Japan|(?<![A-Za-z])JP(?![A-Za-z])
+- smart:
+    name: 台湾节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇹🇼|台湾|Taiwan|(?<![A-Za-z])TW(?![A-Za-z])|Tai
+- smart:
+    name: 韩国节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇰🇷|韩国|Korea|(?<![A-Za-z])KR(?![A-Za-z])
+- smart:
+    name: 新国节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇸🇬|新加坡|Singapore|(?<![A-Za-z])SG(?![A-Za-z])
+- smart:
+    name: 美国节点
+    policies:
+    - 手动选择
+    flatten: true
+    filter: (?i)🇺🇸|美国|United States|(?<![A-Za-z])USA(?![A-Za-z])|(?<![A-Za-z])US(?![A-Za-z])|States
+- select:
+    name: Ai-Tk-Crypto
+    policies:
+    - 日本节点
+    - 新国节点
+    - 美国节点
+    - 台湾节点
+    - 韩国节点
+    - 手动选择
+- select:
+    name: Apple
+    policies:
+    - DIRECT
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: Telegram
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: GitHub
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: Google
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: Microsoft
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: YouTube
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+- select:
+    name: X
+    policies:
+    - PROXY
+    - 香港节点
+    - 日本节点
+    - 台湾节点
+    - 韩国节点
+    - 新国节点
+    - 美国节点
+rules:
+- domain_suffix:
+    match: tailscale.com
+    policy: DIRECT
+- domain_suffix:
+    match: tailscale.io
+    policy: DIRECT
+- domain_suffix:
+    match: tailscale.net
+    policy: DIRECT
+- domain_suffix:
+    match: ts.net
+    policy: DIRECT
+- domain_keyword:
+    match: httpdns
+    policy: REJECT
+- domain_keyword:
+    match: httpsdns
+    policy: REJECT
+- user_agent:
+    match: httpdns*
+    policy: REJECT
+- user_agent:
+    match: httpsdns*
+    policy: REJECT
+- user_agent:
+    match: Httpdns*
+    policy: REJECT
+- user_agent:
+    match: Httpsdns*
+    policy: REJECT
+- and:
+    match:
+    - url_regex:
+        match: ^http://119\.29\.29\.90/d\?
+    - user_agent:
+        match: 嘀嗒出行*
+    policy: DIRECT
+- and:
+    match:
+    - url_regex:
+        match: ^http://119\.28\.28\.90/d\?
+    - user_agent:
+        match: 嘀嗒出行*
+    policy: DIRECT
+- url_regex:
+    match: ^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(?:/v?[0-9]+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?
+    policy: REJECT
+- url_regex:
+    match: ^http://\[[0-9a-fA-F:]+\](?:/v?[0-9]+)?/(?:sign_)?(?:(?:d|ss)[46]?|resolve)\?
+    policy: REJECT
+- domain:
+    match: yyapp-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: union-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: yuyin-httpdns.gslb.yy.com
+    policy: REJECT
+- domain:
+    match: httpdns-v6.gslb.yy.com
+    policy: REJECT
+- url_regex:
+    match: ^http://103\.44\.58\.64/md\?
+    policy: REJECT
+- url_regex:
+    match: ^http://cdn\.wup\.huya\.com/launch/queryHttpDns
+    policy: REJECT
+- domain:
+    match: dns2.q2cdn.com
+    policy: REJECT
+- url_regex:
+    match: ^http://xmc\.ximalaya\.com/xmlymain-login-web/login/
+    policy: REJECT
+- domain:
+    match: dns.weixin.qq.com
+    policy: REJECT
+- domain:
+    match: dns.weixin.qq.com.cn
+    policy: REJECT
+- domain:
+    match: aedns.weixin.qq.com
+    policy: REJECT
+- ip_cidr:
+    match: 39.156.140.30/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 39.156.140.47/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 39.156.140.245/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 42.81.232.18/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 42.187.182.106/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 42.187.182.123/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 42.187.184.154/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.130.30.237/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.130.30.240/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.137.153.151/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.137.159.31/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.152.112.101/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 43.153.248.120/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 60.28.172.100/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 61.151.231.157/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 101.32.104.104/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 106.39.206.21/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 106.39.206.25/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 106.39.206.70/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.31.201.194/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.31.241.76/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.31.241.140/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.206.147.156/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.206.147.210/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 111.206.148.27/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 116.128.177.249/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 116.130.224.150/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 116.130.224.205/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 117.185.247.73/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 123.151.48.171/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 123.151.48.193/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 123.151.48.208/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 123.151.54.50/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 180.153.202.85/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 183.192.196.31/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 203.205.129.102/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 203.205.234.132/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 220.196.159.73/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 240e:928:1400:10::25/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2402:4e00:8030:1::17/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2402:4e00:1900:1700:0:9554:1ad9:c3a/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2408:8711:10:10::20/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2409:8702:4860:10::4d/128
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: httpdns.kg.qq.com
+    policy: REJECT
+- domain:
+    match: httpdns.bilivideo.com
+    policy: REJECT
+- domain:
+    match: httpdns.browser.miui.com
+    policy: REJECT
+- domain:
+    match: resolver.msg.xiaomi.net
+    policy: REJECT
+- domain:
+    match: httpdns.alicdn.com
+    policy: REJECT
+- domain:
+    match: httpdns-api.aliyuncs.com
+    policy: REJECT
+- domain:
+    match: httpdns-sc.aliyuncs.com
+    policy: REJECT
+- ip_cidr:
+    match: 203.107.1.0/24
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: amdc.alipay.com
+    policy: REJECT
+- domain:
+    match: ucdc.upaas.quark.cn
+    policy: REJECT
+- domain:
+    match: httpdns.danuoyi.tbcache.com
+    policy: REJECT
+- url_regex:
+    match: ^http://amdc\.m\.taobao\.com/amdc/mobileDispatch
+    policy: REJECT
+- url_regex:
+    match: ^http://47\.246\.103\.9/amdc/mobileDispatch
+    policy: REJECT
+- url_regex:
+    match: ^http://47\.246\.103\.10/amdc/mobileDispatch
+    policy: REJECT
+- url_regex:
+    match: ^http://59\.82\.113\.10/amdc/mobileDispatch
+    policy: REJECT
+- url_regex:
+    match: ^http://59\.82\.113\.219/amdc/mobileDispatch
+    policy: REJECT
+- domain:
+    match: xpis-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: pre-xpis-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: xpis-tel-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: xpis-mob-xcdn.youku.com
+    policy: REJECT
+- domain:
+    match: httpdns.cctv.com
+    policy: REJECT
+- domain:
+    match: httpdns-browser.platform.dbankcloud.cn
+    policy: REJECT
+- domain:
+    match: httpdns.huaweicloud.com
+    policy: REJECT
+- domain:
+    match: httpdns.c.cdnhwc2.com
+    policy: REJECT
+- domain:
+    match: httpdns.platform.dbankcloud.cn
+    policy: REJECT
+- domain:
+    match: httpdns.platform.dbankcloud.com
+    policy: REJECT
+- domain:
+    match: httpdns1.cc.cdnhwc5.com
+    policy: REJECT
+- domain:
+    match: doh.ptqy.gitv.tv
+    policy: REJECT
+- domain:
+    match: httpdns.baidu.com
+    policy: REJECT
+- domain:
+    match: httpsdns.baidu.com
+    policy: REJECT
+- domain:
+    match: httpdns.bcelive.com
+    policy: REJECT
+- domain:
+    match: httpdns.baidubce.com
+    policy: REJECT
+- domain:
+    match: dns.iqiyi.com
+    policy: REJECT
+- domain:
+    match: doh.iqiyi.com
+    policy: REJECT
+- domain:
+    match: dns.qiyipic.iqiyi.com
+    policy: REJECT
+- domain:
+    match: httpdns.n.shifen.com
+    policy: REJECT
+- ip_cidr:
+    match: 186.76.76.200/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 180.76.76.200/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: httpdns.ocloud.heytapmobi.com
+    policy: REJECT
+- domain:
+    match: httpdns.push.heytapmobi.com
+    policy: REJECT
+- domain:
+    match: dns.jd.com
+    policy: REJECT
+- ip_cidr:
+    match: 101.124.19.122/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2402:db40:5100:1011::5/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 103.224.222.208/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 119.29.29.98/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 119.29.29.99/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: dotserver.douyucdn.cn
+    policy: REJECT
+- domain:
+    match: hdns.ksyun.com
+    policy: REJECT
+- domain:
+    match: httpdns.push.oppomobile.com
+    policy: REJECT
+- domain:
+    match: httpdns.ocloud.oppomobile.com
+    policy: REJECT
+- domain:
+    match: cdndns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: hdns.k-dyn.com
+    policy: REJECT
+- domain:
+    match: kuaishou.httpdns.pro
+    policy: REJECT
+- domain:
+    match: httpdns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: apidns.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: apidns-js.kwd.inkuai.com
+    policy: REJECT
+- domain:
+    match: httpdns.meituan.com
+    policy: REJECT
+- domain:
+    match: httpdnsmultiapi.meituan.com
+    policy: REJECT
+- domain:
+    match: httpdnsmultiapivip.meituan.com
+    policy: REJECT
+- url_regex:
+    match: ^http://103\.37\.155\.60/fetch
+    policy: REJECT
+- domain:
+    match: httpdns.music.163.com
+    policy: REJECT
+- domain:
+    match: httpdns.n.netease.com
+    policy: REJECT
+- domain:
+    match: httpdns-sdk.n.netease.com
+    policy: REJECT
+- domain:
+    match: httpdns.yunxindns.com
+    policy: REJECT
+- domain:
+    match: lofter.httpdns.c.163.com
+    policy: REJECT
+- domain:
+    match: music.httpdns.c.163.com
+    policy: REJECT
+- domain:
+    match: httpdns.yunxindns.com
+    policy: REJECT
+- ip_cidr:
+    match: 59.111.239.61/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 59.111.239.62/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 115.236.121.51/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 115.236.121.195/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: httpdns.zybang.com
+    policy: REJECT
+- domain:
+    match: httpdns.calorietech.com
+    policy: REJECT
+- domain:
+    match: dns.weibo.cn
+    policy: REJECT
+- ip_cidr:
+    match: 39.97.130.51/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 39.97.128.148/32
+    no_resolve: true
+    policy: REJECT
+- url_regex:
+    match: ^http://api\.weibo\.cn/\d+/httpdns/config
+    policy: REJECT
+- url_regex:
+    match: ^http://api\.weibo\.cn/httpdns/config
+    policy: REJECT
+- url_regex:
+    match: ^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/v\d/resolv\?
+    policy: REJECT
+- ip_cidr:
+    match: 103.41.167.237/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 118.89.204.198/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 182.61.194.7/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 2402:4e00:1200:ed00:0:9089:6dac:96b6/128
+    no_resolve: true
+    policy: REJECT
+- ip_cidr6:
+    match: 240c:409f:1000::/128
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: hd.xiaojukeji.com
+    policy: REJECT
+- ip_cidr:
+    match: 116.85.2.41/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 116.85.3.39/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 123.207.209.142/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 139.199.240.84/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: httpdns.zybang.com
+    policy: REJECT
+- domain:
+    match: serveraddr.service.kugou.com
+    policy: REJECT
+- domain:
+    match: twns.p2ptun.qq.com
+    policy: REJECT
+- domain:
+    match: tp2p.kg.qq.com
+    policy: REJECT
+- ip_cidr:
+    match: 81.71.61.216/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: httpdns.immomo.com
+    policy: REJECT
+- url_regex:
+    match: ^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+/httpdns/
+    policy: REJECT
+- url_regex:
+    match: ^http://\[[0-9a-fA-F:]+\]:\d+/httpdns/
+    policy: REJECT
+- domain:
+    match: httpdns.zybang.com
+    policy: REJECT
+- domain_keyword:
+    match: adstrategy
+    policy: REJECT
+- and:
+    match:
+    - domain_keyword:
+        match: tnc
+    - or:
+        match:
+        - domain_suffix:
+            match: capcutapi.com
+        - domain_suffix:
+            match: zijieapi.com
+        - domain_suffix:
+            match: isnssdk.com
+        - domain_suffix:
+            match: toutiaoapi.com
+        - domain_suffix:
+            match: bytedance.com
+        - domain_suffix:
+            match: snssdk.com
+        - domain_suffix:
+            match: sgsnssdk.com
+    policy: DIRECT
+- and:
+    match:
+    - domain_keyword:
+        match: -ad-
+    - domain_suffix:
+        match: byteimg.com
+    policy: REJECT
+- and:
+    match:
+    - domain_keyword:
+        match: ads
+    - domain_keyword:
+        match: -normal.zijieapi.com
+    policy: REJECT
+- domain:
+    match: lf-ad-ies.bytecdn.cn
+    policy: REJECT
+- domain:
+    match: dig.bdurl.net
+    policy: REJECT
+- domain:
+    match: extlog.snssdk.com
+    policy: REJECT
+- domain:
+    match: mcs.snssdk.com
+    policy: REJECT
+- domain_suffix:
+    match: bds.snssdk.com
+    policy: REJECT
+- domain_suffix:
+    match: byteadverts.com
+    policy: REJECT
+- domain_suffix:
+    match: ctobsnssdk.com
+    policy: REJECT
+- domain_suffix:
+    match: pangle.io
+    policy: REJECT
+- domain_keyword:
+    match: pangolin
+    policy: REJECT
+- domain_keyword:
+    match: pglstatp
+    policy: REJECT
+- domain_keyword:
+    match: panplayable-toutiao
+    policy: REJECT
+- domain_keyword:
+    match: -ad-sign.byteimg.com
+    policy: REJECT
+- domain_keyword:
+    match: -ad.byteoversea.com
+    policy: REJECT
+- domain_keyword:
+    match: asiad.byteactivity
+    policy: REJECT
+- domain_keyword:
+    match: iflyad.bj.openstorage.cn
+    policy: REJECT
+- domain_keyword:
+    match: bjimp.voiceads.cn
+    policy: REJECT
+- domain_suffix:
+    match: 1rtb.net
+    policy: REJECT
+- domain_suffix:
+    match: 1rtb.com
+    policy: REJECT
+- domain_suffix:
+    match: yfanads.com
+    policy: REJECT
+- domain_suffix:
+    match: halomobi.com
+    policy: REJECT
+- domain_suffix:
+    match: hubcloud.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: inmobi.cn
+    policy: REJECT
+- domain_suffix:
+    match: uyunad.com
+    policy: REJECT
+- domain_suffix:
+    match: puata.info
+    policy: REJECT
+- domain:
+    match: gdfp.gifshow.com
+    policy: REJECT
+- domain:
+    match: open.e.kuaishou.com
+    policy: REJECT
+- domain:
+    match: open.e.kuaishou.cn
+    policy: REJECT
+- domain:
+    match: adtrack.e.kuaishou.com
+    policy: REJECT
+- domain_suffix:
+    match: partner.gifshow.com
+    policy: REJECT
+- domain_suffix:
+    match: adukwai.com
+    policy: REJECT
+- domain_suffix:
+    match: adkwai.com
+    policy: REJECT
+- domain_suffix:
+    match: supersonicads.com
+    policy: REJECT
+- domain_suffix:
+    match: appsad.cn
+    policy: REJECT
+- domain_suffix:
+    match: beizi.biz
+    policy: REJECT
+- domain_suffix:
+    match: ad-scope.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: adn-plus.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: beizi.biz
+    policy: REJECT
+- domain_suffix:
+    match: adhub.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: adnplus.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: adscope.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: adscope.cn
+    policy: REJECT
+- domain_suffix:
+    match: adscope.xyz
+    policy: REJECT
+- domain_suffix:
+    match: beizi.info
+    policy: REJECT
+- domain_suffix:
+    match: beizi.online
+    policy: REJECT
+- domain_suffix:
+    match: miaozhen.com
+    policy: REJECT
+- domain_suffix:
+    match: admobile.top
+    policy: REJECT
+- domain_suffix:
+    match: tianmu.mobi
+    policy: REJECT
+- domain_suffix:
+    match: admobile.mobi
+    policy: REJECT
+- domain_suffix:
+    match: admobile.net.cn
+    policy: REJECT
+- domain_suffix:
+    match: popadshop.com
+    policy: REJECT
+- domain_suffix:
+    match: admobile.vip
+    policy: REJECT
+- domain_suffix:
+    match: yksdks.com
+    policy: REJECT
+- domain_suffix:
+    match: dutils.com
+    policy: REJECT
+- domain:
+    match: init.sms.mob.com
+    policy: DIRECT
+- domain:
+    match: sdkapi.sms.mob.com
+    policy: DIRECT
+- domain:
+    match: code.sms.mob.com
+    policy: DIRECT
+- domain_suffix:
+    match: mob.com
+    policy: REJECT
+- domain:
+    match: smartop-sdkapi.jiguang.cn
+    policy: DIRECT
+- domain:
+    match: sdk.verification.jiguang.cn
+    policy: DIRECT
+- domain_suffix:
+    match: jiguang.cn
+    policy: REJECT
+- domain_suffix:
+    match: jpush.cn
+    policy: REJECT
+- domain_suffix:
+    match: jpush.io
+    policy: REJECT
+- domain:
+    match: afd.baidu.com
+    policy: REJECT
+- domain:
+    match: als.baidu.com
+    policy: REJECT
+- domain:
+    match: bgg.baidu.com
+    policy: REJECT
+- domain:
+    match: cpro.baidustatic.com
+    policy: REJECT
+- domain:
+    match: feed-image.baidu.com
+    policy: REJECT
+- domain:
+    match: click-bes.baidu.com
+    policy: REJECT
+- domain:
+    match: eclick.baidu.com
+    policy: REJECT
+- domain:
+    match: mobads-logs.baidu.com
+    policy: REJECT
+- domain:
+    match: mobads-pre-config.cdn.bcebos.com
+    policy: REJECT
+- domain:
+    match: mobads.baidu.com
+    policy: REJECT
+- domain:
+    match: nadvideo2.baidu.com
+    policy: REJECT
+- domain:
+    match: wn.pos.baidu.com
+    policy: REJECT
+- domain:
+    match: miniapp-ad.cdn.bcebos.com
+    policy: REJECT
+- domain:
+    match: mobads-pre-config.cdn.bcebos.com
+    policy: REJECT
+- domain:
+    match: hm.baidu.com
+    policy: REJECT
+- domain:
+    match: dlswbr.baidu.com
+    policy: REJECT
+- domain:
+    match: miao.baidu.com
+    policy: REJECT
+- domain_suffix:
+    match: union.baidu.cn
+    policy: REJECT
+- domain_suffix:
+    match: union.baidu.com
+    policy: REJECT
+- domain:
+    match: tdid.m.qq.com
+    policy: REJECT
+- domain:
+    match: adsmind.gdtimg.com
+    policy: REJECT
+- domain:
+    match: adsmind.ugdtimg.com
+    policy: REJECT
+- domain:
+    match: ads.privacy.qq.com
+    policy: REJECT
+- domain:
+    match: huatuocode.huatuo.qq.com
+    policy: REJECT
+- domain:
+    match: info4.video.qq.com
+    policy: REJECT
+- domain:
+    match: info6.video.qq.com
+    policy: REJECT
+- domain:
+    match: ios.bugly.qq.com
+    policy: REJECT
+- domain:
+    match: pro.bugly.qq.com
+    policy: REJECT
+- domain:
+    match: ios.video.mpush.qq.com
+    policy: REJECT
+- domain:
+    match: otheve.beacon.qq.com
+    policy: REJECT
+- domain:
+    match: pgdt.gtimg.cn
+    policy: REJECT
+- domain:
+    match: pgdt.ugdtimg.com
+    policy: REJECT
+- domain:
+    match: qzs.gdtimg.com
+    policy: REJECT
+- domain:
+    match: qzs.qq.com
+    policy: REJECT
+- domain:
+    match: rmonitor.qq.com
+    policy: REJECT
+- domain:
+    match: sdkconfig.video.qq.com
+    policy: REJECT
+- domain:
+    match: tmead.y.qq.com
+    policy: REJECT
+- domain:
+    match: tmeadbak.y.qq.com
+    policy: REJECT
+- domain:
+    match: tmeadcomm.y.qq.com
+    policy: REJECT
+- domain:
+    match: tpns.qq.com
+    policy: REJECT
+- domain:
+    match: wup.imtt.qq.com
+    policy: REJECT
+- domain:
+    match: tpstelemetry.tencent.com
+    policy: REJECT
+- domain:
+    match: otheve.beacon.qq.com
+    policy: REJECT
+- domain:
+    match: stat.y.qq.com
+    policy: REJECT
+- domain:
+    match: stat6.y.qq.com
+    policy: REJECT
+- domain:
+    match: oth.str.mdt.qq.com
+    policy: REJECT
+- domain:
+    match: h.trace.qq.com
+    policy: REJECT
+- domain:
+    match: sdk.e.qq.com
+    policy: REJECT
+- domain:
+    match: tangram.e.qq.com
+    policy: REJECT
+- domain_keyword:
+    match: trace.qq.com
+    policy: REJECT
+- domain_keyword:
+    match: trace.video.qq.com
+    policy: REJECT
+- domain_keyword:
+    match: ad.hunyuan.tencent.com
+    policy: REJECT
+- domain_suffix:
+    match: gdt.qq.com
+    policy: REJECT
+- domain_suffix:
+    match: l.qq.com
+    policy: REJECT
+- domain_suffix:
+    match: imtmp.net
+    policy: REJECT
+- domain_suffix:
+    match: gdtimg.com
+    policy: REJECT
+- domain_suffix:
+    match: ugdtimg.com
+    policy: REJECT
+- ip_cidr:
+    match: 47.110.187.87/32
+    no_resolve: true
+    policy: REJECT
+- domain_suffix:
+    match: opadlink.com
+    policy: REJECT
+- domain_suffix:
+    match: staevent.work
+    policy: REJECT
+- domain_suffix:
+    match: openinstall.online
+    policy: REJECT
+- domain_suffix:
+    match: statchannel.store
+    policy: REJECT
+- domain_suffix:
+    match: oplinking.com
+    policy: REJECT
+- domain_suffix:
+    match: deepinstall.com
+    policy: REJECT
+- domain_suffix:
+    match: openinstall.com
+    policy: REJECT
+- domain_suffix:
+    match: installtongji.top
+    policy: REJECT
+- domain_suffix:
+    match: openlink.cc
+    policy: REJECT
+- domain_suffix:
+    match: opstatistics.com
+    policy: REJECT
+- domain_suffix:
+    match: installtongji.online
+    policy: REJECT
+- domain_suffix:
+    match: statschannel.xyz
+    policy: REJECT
+- domain_suffix:
+    match: staevent.xyz
+    policy: REJECT
+- domain_suffix:
+    match: opstatistics.cn
+    policy: REJECT
+- domain_suffix:
+    match: openinstall.top
+    policy: REJECT
+- domain_suffix:
+    match: openinstall.io
+    policy: REJECT
+- domain_suffix:
+    match: statsinstall.xyz
+    policy: REJECT
+- domain_suffix:
+    match: statchannel.top
+    policy: REJECT
+- domain_suffix:
+    match: getui.com
+    policy: REJECT
+- domain_suffix:
+    match: getui.net
+    policy: REJECT
+- domain_suffix:
+    match: igexin.com
+    policy: REJECT
+- domain_suffix:
+    match: umtrack.com
+    policy: REJECT
+- domain_suffix:
+    match: umeng.com
+    policy: REJECT
+- domain_suffix:
+    match: umsns.com
+    policy: REJECT
+- domain_suffix:
+    match: lydass.net
+    policy: REJECT
+- domain_suffix:
+    match: lydass.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: lydaas.net
+    policy: REJECT
+- domain_suffix:
+    match: lydass.cn
+    policy: REJECT
+- domain_suffix:
+    match: lydaas.cn
+    policy: REJECT
+- domain_suffix:
+    match: lydaas.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: fwosapp.com
+    policy: REJECT
+- domain_suffix:
+    match: rhinokeen.com
+    policy: REJECT
+- domain_suffix:
+    match: lydaas.com
+    policy: REJECT
+- domain_suffix:
+    match: xixikf.com
+    policy: REJECT
+- domain_suffix:
+    match: wrating.com
+    policy: REJECT
+- domain_suffix:
+    match: puata.info
+    policy: REJECT
+- domain_suffix:
+    match: mobmore.com
+    policy: REJECT
+- domain_suffix:
+    match: um0.cn
+    policy: REJECT
+- domain_suffix:
+    match: umv0.com
+    policy: REJECT
+- domain_suffix:
+    match: umtrack1.com
+    policy: REJECT
+- domain_suffix:
+    match: eshiqi.com
+    policy: REJECT
+- domain_suffix:
+    match: umv5.com
+    policy: REJECT
+- domain_suffix:
+    match: dratio.com
+    policy: REJECT
+- domain_suffix:
+    match: umtrack0.com
+    policy: REJECT
+- domain_suffix:
+    match: uyunad.com
+    policy: REJECT
+- domain_suffix:
+    match: whalecloud.com
+    policy: REJECT
+- domain_suffix:
+    match: umtrack2.com
+    policy: REJECT
+- domain_suffix:
+    match: umengcloud.com
+    policy: REJECT
+- domain_suffix:
+    match: umeng.com
+    policy: REJECT
+- domain_suffix:
+    match: umtrack.com
+    policy: REJECT
+- domain_suffix:
+    match: um1.cn
+    policy: REJECT
+- domain_suffix:
+    match: umsns.com
+    policy: REJECT
+- domain_suffix:
+    match: adfunlink.com
+    policy: REJECT
+- domain_suffix:
+    match: tianmu.mobi
+    policy: REJECT
+- domain_suffix:
+    match: ubixioe.com
+    policy: REJECT
+- domain:
+    match: ossgw.alicdn.com
+    policy: REJECT
+- domain:
+    match: ems.youku.com
+    policy: REJECT
+- domain:
+    match: hudong.alicdn.com
+    policy: REJECT
+- domain:
+    match: et.tanx.com
+    policy: REJECT
+- domain:
+    match: df.tanx.com
+    policy: REJECT
+- domain:
+    match: opehs.tanx.com
+    policy: REJECT
+- domain:
+    match: beacon-api.aliyuncs.com
+    policy: REJECT
+- domain:
+    match: adash.man.aliyuncs.com
+    policy: REJECT
+- domain:
+    match: adashx.m.taobao.com
+    policy: REJECT
+- domain:
+    match: applog.uc.cn
+    policy: REJECT
+- domain:
+    match: atoken.m.taobao.com
+    policy: REJECT
+- and:
+    match:
+    - domain_keyword:
+        match: adash
+    - domain_suffix:
+        match: ut.taobao.com
+    policy: REJECT
+- domain:
+    match: baichuan-sdk.alicdn.com
+    policy: REJECT
+- domain:
+    match: acs4baichuan.m.taobao.com
+    policy: REJECT
+- domain:
+    match: nbsdk-baichuan.alicdn.com
+    policy: REJECT
+- domain:
+    match: api.sm.cn
+    policy: REJECT
+- domain:
+    match: c.sm.cn
+    policy: REJECT
+- domain:
+    match: content-understand-strategy.sm.cn
+    policy: REJECT
+- domain:
+    match: hc-ssp.sm.cn
+    policy: REJECT
+- domain:
+    match: sdk-log.partner.sm.cn
+    policy: REJECT
+- domain:
+    match: partner.uc.cn
+    policy: REJECT
+- domain:
+    match: cpc-service-square.aiclk.com
+    policy: REJECT
+- domain:
+    match: logrcv.aiclk.com
+    policy: REJECT
+- domain:
+    match: acjs.aliyun.com
+    policy: REJECT
+- domain:
+    match: retcode.alicdn.com
+    policy: REJECT
+- domain:
+    match: arms-retcode.aliyuncs.com
+    policy: REJECT
+- domain_suffix:
+    match: iytcdn.com
+    policy: REJECT
+- domain:
+    match: huichuan.sm.cn
+    policy: REJECT
+- domain:
+    match: huichuan-mc.sm.cn
+    policy: REJECT
+- domain:
+    match: api.sm.cn
+    policy: REJECT
+- domain:
+    match: nex.163.com
+    policy: REJECT
+- domain:
+    match: iad.g.163.com
+    policy: REJECT
+- domain:
+    match: gorgon.youdao.com
+    policy: REJECT
+- domain_suffix:
+    match: ad.xiaomi.com
+    policy: REJECT
+- domain:
+    match: al-log.d.meituan.net
+    policy: REJECT
+- domain:
+    match: babel-statistics-android.d.meituan.net
+    policy: REJECT
+- domain:
+    match: maplocatesdksnapshot.d.meituan.net
+    policy: REJECT
+- domain:
+    match: metrics-picture.d.meituan.net
+    policy: REJECT
+- domain:
+    match: route-stats.d.meituan.net
+    policy: REJECT
+- domain:
+    match: dsp-x.jd.com
+    policy: REJECT
+- domain:
+    match: im-x.jd.com
+    policy: REJECT
+- domain:
+    match: xlog.jd.com
+    policy: REJECT
+- domain:
+    match: janapi.jd.com
+    policy: REJECT
+- domain_suffix:
+    match: toponadss.com
+    policy: REJECT
+- domain_suffix:
+    match: toponad.com
+    policy: REJECT
+- domain_suffix:
+    match: motowoo.com
+    policy: REJECT
+- domain:
+    match: guide2.bianxianmao.com
+    policy: REJECT
+- domain:
+    match: sdk.zhangyuyidong.cn
+    policy: REJECT
+- domain:
+    match: sdklog.zhangyuyidong.cn
+    policy: REJECT
+- domain_suffix:
+    match: adintl.cn
+    policy: REJECT
+- domain_suffix:
+    match: adtaipo.com
+    policy: REJECT
+- domain_suffix:
+    match: adx.yixin.im
+    policy: REJECT
+- domain_suffix:
+    match: kuaiyiad.com
+    policy: REJECT
+- domain_suffix:
+    match: adtianmai.com
+    policy: REJECT
+- domain_suffix:
+    match: readgps.com
+    policy: REJECT
+- domain_suffix:
+    match: fanglinad.com
+    policy: REJECT
+- domain_suffix:
+    match: 17admob.com
+    policy: REJECT
+- domain_suffix:
+    match: slyxmobi.com
+    policy: REJECT
+- domain_suffix:
+    match: mobrtb.com
+    policy: REJECT
+- domain_suffix:
+    match: maplehaze.cn
+    policy: REJECT
+- domain_suffix:
+    match: lnk0.com
+    policy: REJECT
+- domain_suffix:
+    match: bridgeoos.com
+    policy: REJECT
+- domain_suffix:
+    match: anythinktech.com
+    policy: REJECT
+- domain_suffix:
+    match: birdgesdk.com
+    policy: REJECT
+- domain_suffix:
+    match: toponadss.com
+    policy: REJECT
+- domain_suffix:
+    match: bridgeoos.com
+    policy: REJECT
+- domain_suffix:
+    match: anyrtb.com
+    policy: REJECT
+- domain_suffix:
+    match: anythinktech.com
+    policy: REJECT
+- domain_suffix:
+    match: combocn.com
+    policy: REJECT
+- domain_suffix:
+    match: beanxin.com
+    policy: REJECT
+- domain_suffix:
+    match: letway.cn
+    policy: REJECT
+- domain_suffix:
+    match: newitai.com
+    policy: REJECT
+- domain_suffix:
+    match: fireluck.cn
+    policy: REJECT
+- domain_suffix:
+    match: setway.cn
+    policy: REJECT
+- domain_suffix:
+    match: artcto.com
+    policy: REJECT
+- domain_suffix:
+    match: wayio.cn
+    policy: REJECT
+- domain_suffix:
+    match: iaddata.com
+    policy: REJECT
+- domain:
+    match: ad-evods.tianya.tv
+    policy: REJECT
+- domain_suffix:
+    match: tuia.cn
+    policy: REJECT
+- domain_suffix:
+    match: 66mobi.com
+    policy: REJECT
+- domain_suffix:
+    match: xdplt.com
+    policy: REJECT
+- domain:
+    match: ads.cup.com.cn
+    policy: REJECT
+- domain_suffix:
+    match: adjust.com
+    policy: REJECT
+- domain_suffix:
+    match: adjust.io
+    policy: REJECT
+- domain_suffix:
+    match: adjust.net.in
+    policy: REJECT
+- domain:
+    match: app-analytics-services.com
+    policy: REJECT
+- domain:
+    match: odm.app-ads-services.com
+    policy: REJECT
+- domain:
+    match: firebaselogging-pa.googleapis.com
+    policy: REJECT
+- domain:
+    match: firebaseinappmessaging.googleapis.com
+    policy: REJECT
+- domain:
+    match: fundingchoicesmessages.google.com
+    policy: REJECT
+- domain_suffix:
+    match: doubleclick.net
+    policy: REJECT
+- domain_suffix:
+    match: doubleclick-cn.net
+    policy: REJECT
+- domain_suffix:
+    match: googlesyndication.com
+    policy: REJECT
+- domain_suffix:
+    match: googlesyndication-cn.com
+    policy: REJECT
+- domain_suffix:
+    match: xinduoad.com
+    policy: REJECT
+- domain_suffix:
+    match: kuaiyiad.com
+    policy: REJECT
+- domain:
+    match: statis.miwuad.com
+    policy: REJECT
+- domain_suffix:
+    match: sigmob.cn
+    policy: REJECT
+- domain_suffix:
+    match: richmob.cn
+    policy: REJECT
+- domain_suffix:
+    match: 66mobi.com
+    policy: REJECT
+- domain:
+    match: ad.shunchangzhixing.com
+    policy: REJECT
+- domain:
+    match: redirect.shunchangzhixing.com
+    policy: REJECT
+- domain:
+    match: api.touch-moblie.com
+    policy: REJECT
+- domain_suffix:
+    match: api.touch-moblie.com
+    policy: REJECT
+- domain:
+    match: mercury-gateway.ixiaochuan.cn
+    policy: REJECT
+- domain:
+    match: adapi.izuiyou.com
+    policy: REJECT
+- domain_suffix:
+    match: domob.cn
+    policy: REJECT
+- domain_suffix:
+    match: adwangmai.com
+    policy: REJECT
+- domain_suffix:
+    match: bxsnews.com
+    policy: REJECT
+- domain_suffix:
+    match: ranfenghd.com
+    policy: REJECT
+- domain_suffix:
+    match: miaozhen.com
+    policy: REJECT
+- domain_suffix:
+    match: qchannel01.cn
+    policy: REJECT
+- domain_suffix:
+    match: ad.xelements.cn
+    policy: REJECT
+- domain_suffix:
+    match: adsrvr.cn
+    policy: REJECT
+- domain_suffix:
+    match: adsrvr.org
+    policy: REJECT
+- domain_suffix:
+    match: fancydsp.com
+    policy: REJECT
+- domain_suffix:
+    match: xcultur.com
+    policy: REJECT
+- domain_suffix:
+    match: bayescom.com
+    policy: REJECT
+- domain_suffix:
+    match: etoolads.cn
+    policy: REJECT
+- domain:
+    match: ad.aggrxinc.com
+    policy: REJECT
+- domain_suffix:
+    match: mentamob.com
+    policy: REJECT
+- domain_suffix:
+    match: advlion.com
+    policy: REJECT
+- domain_suffix:
+    match: shanghailingye.cn
+    policy: REJECT
+- domain_suffix:
+    match: shenshiads.com
+    policy: REJECT
+- domain_suffix:
+    match: adshenshi.com
+    policy: REJECT
+- domain_suffix:
+    match: qidianad.com
+    policy: REJECT
+- domain_suffix:
+    match: kuaichuanad.com
+    policy: REJECT
+- domain_suffix:
+    match: statisticslinks.com
+    policy: REJECT
+- domain:
+    match: adx.zuoyebang.com
+    policy: REJECT
+- domain_suffix:
+    match: cxwlad.com
+    policy: REJECT
+- domain_suffix:
+    match: ad.gameley.com
+    policy: REJECT
+- domain_suffix:
+    match: yiweiads.com
+    policy: REJECT
+- domain_suffix:
+    match: adx.52qumao.com
+    policy: REJECT
+- domain_suffix:
+    match: hzjizhun.cn
+    policy: REJECT
+- domain_suffix:
+    match: hzjizhun.com
+    policy: REJECT
+- domain_suffix:
+    match: sogaha.cn
+    policy: REJECT
+- domain:
+    match: zxid-m.mobileservice.cn
+    policy: REJECT
+- domain:
+    match: xadsmartget.adgain.cn
+    policy: REJECT
+- domain_suffix:
+    match: tradplusad.com
+    policy: REJECT
+- domain_suffix:
+    match: fancyapi.com
+    policy: REJECT
+- domain_suffix:
+    match: medproad.com
+    policy: REJECT
+- domain_suffix:
+    match: applovin.com
+    policy: REJECT
+- domain_suffix:
+    match: iads.unity3d.com
+    policy: REJECT
+- domain_suffix:
+    match: unityads.unity3d.com
+    policy: REJECT
+- domain_suffix:
+    match: unityads.unitychina.cn
+    policy: REJECT
+- domain_suffix:
+    match: tapjoy.com
+    policy: REJECT
+- domain_suffix:
+    match: vungle.com
+    policy: REJECT
+- domain_suffix:
+    match: adsmoloco.com
+    policy: REJECT
+- domain_suffix:
+    match: smadex.com
+    policy: REJECT
+- domain_suffix:
+    match: tapad.com
+    policy: REJECT
+- domain_suffix:
+    match: adsappier.com
+    policy: REJECT
+- domain_suffix:
+    match: inmobi.com
+    policy: REJECT
+- domain_suffix:
+    match: inmobicdn.net
+    policy: REJECT
+- domain_suffix:
+    match: appsflyersdk.com
+    policy: REJECT
+- domain_suffix:
+    match: applvn.com
+    policy: REJECT
+- domain_suffix:
+    match: moloco.com
+    policy: REJECT
+- domain_suffix:
+    match: rayjump.com
+    policy: REJECT
+- domain_suffix:
+    match: rixengine.com
+    policy: REJECT
+- domain_suffix:
+    match: amazon-adsystem.com
+    policy: REJECT
+- domain_suffix:
+    match: skarb.club
+    policy: REJECT
+- domain_suffix:
+    match: skarb.work
+    policy: REJECT
+- domain_suffix:
+    match: amplitude.com
+    policy: REJECT
+- domain_suffix:
+    match: fivecdm.com
+    policy: REJECT
+- domain_suffix:
+    match: doubleverify.com
+    policy: REJECT
+- domain_suffix:
+    match: tobidad.cn
+    policy: REJECT
+- domain_suffix:
+    match: tobidad.com
+    policy: REJECT
+- domain:
+    match: ep7.facebook.com
+    policy: REJECT
+- domain:
+    match: acdn.adnxs.com
+    policy: REJECT
+- domain:
+    match: mediation.adnxs.com
+    policy: REJECT
+- domain:
+    match: sin3-ib.adnxs.com
+    policy: REJECT
+- domain:
+    match: sdkconfig.ad.xiaomi.com
+    policy: REJECT
+- domain:
+    match: data.mistat.xiaomi.com
+    policy: REJECT
+- domain:
+    match: tracking.intl.miui.com
+    policy: REJECT
+- domain:
+    match: sdkconfig.ad.xiaomi.com
+    policy: REJECT
+- domain_suffix:
+    match: doubleclick-cn.net
+    policy: REJECT
+- domain_suffix:
+    match: doubleclick.net
+    policy: REJECT
+- domain:
+    match: business.msstatic.com
+    policy: REJECT
+- domain_suffix:
+    match: v1d.szbdyd.com
+    policy: REJECT
+- url_regex:
+    match: ^http://cdn\.wup\.huya\.com/launch/queryHttpDns$
+    policy: REJECT
+- domain_suffix:
+    match: m1.ad.10010.com
+    policy: REJECT
+- domain:
+    match: ad.21cn.com
+    policy: REJECT
+- domain:
+    match: ad.k.21cn.com
+    policy: REJECT
+- domain:
+    match: admarket.21cn.com
+    policy: REJECT
+- domain:
+    match: adshows.21cn.com
+    policy: REJECT
+- ip_cidr:
+    match: 122.229.8.47/32
+    no_resolve: true
+    policy: REJECT
+- ip_cidr:
+    match: 122.229.29.89/32
+    no_resolve: true
+    policy: REJECT
+- domain:
+    match: mall-dsp2.qinlinkeji.com
+    policy: REJECT
+- domain:
+    match: mallapi2.qinlinkeji.com
+    policy: REJECT
+- domain:
+    match: open-pixon.ads-pixiv.net
+    policy: REJECT
+- domain:
+    match: trackercollect.ddxq.mobi
+    policy: REJECT
+- domain:
+    match: ddfs-public.ddimg.mobi
+    policy: REJECT
+- domain:
+    match: rttrack.ddxq.mobi
+    policy: REJECT
+- and:
+    match:
+    - url_regex:
+        match: ^http://((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/d(\d)?
+    - user_agent:
+        match: '*com.xunmeng.pinduoduo*'
+    policy: REJECT
+- and:
+    match:
+    - url_regex:
+        match: ^http://\[[0-9a-fA-F:]+\]/d(\d)?\?
+    - user_agent:
+        match: '*com.xunmeng.pinduoduo*'
+    policy: REJECT
+- and:
+    match:
+    - domain:
+        match: api.pinduoduo.com
+    - protocol:
+        match: QUIC
+    policy: REJECT
+- domain:
+    match: titan.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: xg.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: cdl-1.pddpic.com
+    policy: REJECT
+- domain:
+    match: titan.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: cdl-p2.pddpic.com
+    policy: REJECT
+- domain:
+    match: cd-1.pddpic.com
+    policy: REJECT
+- domain:
+    match: apm.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th-b.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: ta.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: th-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: ta-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: meta.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: apm-a.pinduoduo.com
+    policy: REJECT
+- domain:
+    match: adx-api.zdmimg.com
+    policy: REJECT
+- url_regex:
+    match: ^https?://m\.360buyimg\.com/mobilecms/s1125x2436_jfs/
+    policy: REJECT
+- url_regex:
+    match: ^http://\w{32}\.jddebug\.com/diagnose\?
+    policy: REJECT
+- domain:
+    match: adashx.m.taobao.com
+    policy: REJECT
+- domain:
+    match: ossgw.alicdn.com
+    policy: REJECT
+- domain:
+    match: ems.youku.com
+    policy: REJECT
+- domain:
+    match: hudong.alicdn.com
+    policy: REJECT
+- domain:
+    match: h-adashx.ut.taobao.com
+    policy: REJECT
+- domain:
+    match: ut.taobao.com
+    policy: REJECT
+- domain:
+    match: df.tanx.com
+    policy: DIRECT
+- domain:
+    match: wgo.mmstat.com
+    policy: DIRECT
+- domain:
+    match: gm.mmstat.com
+    policy: DIRECT
+- domain:
+    match: log.mmstat.com
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/WeChat.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Apple.yaml
+    policy: Apple
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/AI.yaml
+    policy: Ai-Tk-Crypto
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/TikTok.yaml
+    policy: Ai-Tk-Crypto
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Crypto.yaml
+    policy: Ai-Tk-Crypto
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Telegram.yaml
+    policy: Telegram
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Github.yaml
+    policy: GitHub
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Google.yaml
+    policy: Google
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Microsoft.yaml
+    policy: Microsoft
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Twitter.yaml
+    policy: X
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/YouTube.yaml
+    policy: YouTube
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Proxy.yaml
+    policy: PROXY
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/ChinaDomain.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/ChinaIP.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Lan.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/FILTER_REGION.yaml
+    policy: DIRECT
+- protocol:
+    match: stun
+    policy: PROXY
+- geoip:
+    match: CN
+    policy: DIRECT
+    no_resolve: false
+- default:
+    policy: PROXY
+url_rewrites:
+- match: (?i)^https?://cdn\.wup\.huya\.com/monitor/monitor\.jsp
+  location: http://reject/
+- match: (?i)^https://gslbali\.ximalaya\.com/linkeye-cloud/httpdns/
+  location: http://reject/
+- match: (?i)^https://video-dsp\.pddpic\.com/market-dsp-video/
+  location: http://reject/
+- match: (?i)^https://t-dsp\.pinduoduo\.com/dspcb/i/mrk_
+  location: http://reject/
+- match: (?i)^https://images\.pinduoduo\.com/mrk/
+  location: http://reject/
+- match: (?i)^https://images\.pinduoduo\.com/marketing_api/
+  location: http://reject/
+- match: ^http://p\.kuaidi100\.com/mobile/mobileapi\.do
+  location: http://reject-dict/
+- match: ^http://p\.kuaidi100\.com/advertisement/
+  location: http://reject-dict/
+- match: (?i)^https?://api-access\.pangolin-sdk-toutiao\.com/api/ad/union/sdk
+  location: http://reject/
+- match: (?i)^https://cdn\.web\.chelaile\.net\.cn/info-flow/index\.html
+  location: http://reject/
+- match: (?i)^http://mercury-gateway\.ixiaochuan\.cn/mercury/v1/ad/
+  location: http://reject/
+- match: (?i)^https?://api\.m\.mi\.com/v\d/app/start
+  location: http://reject-200/
+- match: (?i)^https?://api\.jr\.mi\.com/v\d/adv/
+  location: http://reject-200/
+- match: (?i)^https?://api\.jr\.mi\.com/jr/api/playScreen
+  location: http://reject-200/
+- match: (?i)^https?://api-mifit.+?\.huami\.com/discovery/mi/discovery/.+?_ad\?
+  location: http://reject-200/
+- match: (?i)^https?://home\.mi\.com/cgi-op/api/v\d/recommendation/banner
+  location: http://reject/
+- match: (?i)^https?://(api-mifit|api-mifit-\w+)\.huami\.com/discovery/mi/discovery/\w+_ad\?
+  location: http://reject/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/homepage_ad\?
+  location: http://reject-img/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/sleep_ad\?
+  location: http://reject-img/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/sport_summary_ad\?
+  location: http://reject-img/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/sport_training_ad\?
+  location: http://reject-img/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/step_detail_ad\?
+  location: http://reject-img/
+- match: (?i)^https?://api-mifit\.huami\.com/discovery/mi/discovery/training_video_ad\?
+  location: http://reject-img/
+- match: (?i)^https://shopapi\.io\.mi\.com/mtop/mf/resource/homePage/pageConfig
+  location: http://reject-200/
+- match: (?i)^https://api-mifit-cn2\.huami\.com/discovery/mi/cards/startpage_ad
+  location: http://reject/
+- match: (?i)^https://apiwz\.midukanshu\.com/advert/getPopup$
+  location: http://reject/
+- match: (?i)^https://apiwz\.midukanshu\.com/advert/treasureInfo$
+  location: http://reject/
+- match: (?i)^https://apiwz\.midukanshu\.com/config/getAds$
+  location: http://reject/
+- match: (?i)^http://img\.dailmo\.com/img/61/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.dailmo\.com/img/50/edb40c6392f848df37f9c31d8a6f90f6\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.dailmo\.com/img/6/90585d9e96c73dd49644af57d8501624\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.dailmo\.com/img/5/6cb2aa237ce1f65944aa1ecb29fbdeef\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.allahall\.com/img/61/23c7125bfe6166d69f3bff5b0ca4d31e\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.allahall\.com/img/50/edb40c6392f848df37f9c31d8a6f90f6\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.allahall\.com/img/6/90585d9e96c73dd49644af57d8501624\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.allahall\.com/img/5/6cb2aa237ce1f65944aa1ecb29fbdeef\.jpg
+  location: http://reject/
+- match: (?i)^http://img\.allahall\.com/img/59/6a13a75dfe46ebfdac96bd27ef098885\.jpg
+  location: http://reject/
+- match: (?i)^http://app\.zhoudamozi\.com/ad/.+
+  location: http://reject-200/
+- match: (?i)^https://api\.(pinduoduo|yangkeduo)\.com/api/cappuccino/splash
+  location: http://reject/
+- match: (?i)^https://gw\.alicdn\.com/mt/
+  location: http://reject/
+- match: (?i)^https://gw\.alicdn\.com/tfs/.+\d{3,4}-\d{4}
+  location: http://reject/
+- match: (?i)^https://gw\.alicdn\.com/tps/.+\d{3,4}-\d{4}
+  location: http://reject/
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.idle\.home\.welcome
+  location: http://reject/
+- match: (?i)^http://home\.umetrip\.com/gateway/api/umetrip/native
+  location: http://reject/
+- match: (?i)^http://umerp\.umetrip\.com/gateway/api/umetrip/native
+  location: http://reject/
+- match: (?i)^https?://us\.l\.qq\.com/exapp
+  location: http://reject-200/
+- match: (?i)^https://client\.app\.coc\.10086\.cn/biz-orange/DN/init/startInit$
+  location: http://reject/
+- match: (?i)^https?://ecard\.shenzhentong\.com/wxweb/bwxppub2/QryAdvertList\.do
+  location: http://reject-200/
+- match: (?i)^https?://t-dsp\.pinduoduo\.com
+  location: http://reject-200/
+- match: (?i)^https?://mobads-pre-config\.cdn\.bcebos\.com/preload\.php
+  location: http://reject-200/
+- match: (?i)^https?://tower\.ubixioe\.com/mob/mediation
+  location: http://reject/
+- match: (?i)^https?://toblog\.ctobsnssdk\.com
+  location: http://reject-200/
+- match: (?i)^https?://sdk1xyajs\.data\.kuiniuca\.com
+  location: http://reject/
+- match: (?i)^https://app\.10099\.com\.cn/contact-web/api/version/getFlashScreenPage
+  location: http://reject/
+- match: (?i)^https?://119\.29\.29\.\d+/d
+  location: http://reject-200/
+- match: (?i)^https?://maicai\.api\.ddxq\.mobi/advert/
+  location: http://reject/
+- match: (?i)^https?://maicai\.api\.ddxq\.mobi/homeApi/getHomeAdPop
+  location: http://reject/
+- match: (?i)^https://h5\.smzdm\.com/user/coupon/coupon_list\?
+  location: http://reject/
+map_locals:
+- match: (?i)^https?://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://msglb\.91160\.com/msg/outer/broker/get$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://ucdc\d?-upaas\.uc\.cn/api/v\d/dns_query\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://gw-cn\.jiaoliuqu\.com/taqu-im-broadcast-srv/v\d/Comet/get\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m\.qianbao\.qq\.com/services/walletHome/getQQshopData\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m\.qianbao\.qq\.com/services/walletHome/getGameData\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m\.qianbao\.qq\.com/services/walletHome/getFootData\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://hfapp-service\.qweather\.net/v2\.0/app/ad/list\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dict\.youdao\.com/course/tab/translateTab
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dict\.youdao\.com/homepage/tile
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api-overmind\.youdao\.com/openapi/get/luna/dict/dict-mobile/prod/dictCommonConfig
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://cdke\.youdao\.com/course3/recommend/dict/startup
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dict\.youdao\.com/commonsearch
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dict\.youdao\.com/vip/activity/couponinfo
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dict\.youdao\.com/dictusertask/system
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://mob\.mddcloud\.com\.cn/adApi/advert/(first|third)part/advertList
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^http?://sfo\.mddcloud\.com\.cn/api/v2/sfo/popup_displays?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://conf-darwin\.xycdn\.com
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://gw\.chuangkit\.com/team/app/common/ad/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://qiye\.gaoding\.com/api/v3/oc/v2/delivery-pits/ios-splash/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://p0\.pipi\.cn/(adAdmin|mediaplus/maoyantong_ads_fe)/\w+\.jpg\?imageMogr2/quality/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://p0\.pipi\.cn/(adAdmin|mediaplus/maoyantong_ads_fe)/\w+\.(jpg|png)\?imageMogr2/thumbnail/(860x0|!165x165|!1049x1169)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.zcool\.com\.cn/v\d\.\d\.\d/common/open-screen
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://shealthyapi\.senssun\.com/v1/app/banner/findByType\?type=bottom$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://lanfanapp\.com/api/v1/ads/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://client-api-v2\.oray\.com/materials/SLCC_IOS_STARTUP
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://client-api-v2\.oray\.com/materials/SLCC_IOS_DEVICE
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://client-api-v2\.oray\.com/materials/SUNLOGIN_CLIENT_IOS_PROMOTION
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.flydigi\.com/android/v2/ad
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.xiangji\.qq\.com/splash$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://cdn\.cmgadx\.com/sdk/pool/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://qadx\.qinlinad\.com/ad/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://watch\.iot\.mi\.com/cgi-op/api/v1/watch/health/resource\?business=MI_WATCH_SPORT
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://watch\.iot\.mi\.com/cgi-op/api/v1/watch/health/resource\?business=MI_HEALTH_DEVICE_TAB_PAGE
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopadvertiseapi\.queryloadingbanner/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.film\.life\.popup\.get/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://d\.socdm\.com/adsv/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://m\.client\.10010\.com/mobileService/customer/accountListData\.htm
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{"imgIndex":"0","adv":{"startup_adv":{"advCntList":[],"buttonList":[]}},"respCode":"0000"}'
+- match: (?i)^https://apps\.api\.ke\.com/config/config/bootpage\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/userCenter/feed\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://apps\.api\.ke\.com/config/config/getactivityconfig\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/vip/getVipAd/\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/homeApi/marketingNotice\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/search/rollHotKeyword\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/search/rankingList\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/search/hotKeyword\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/order/getRecommend$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/homeApi/userLike\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://user\.api\.ddxq\.mobi/userportal-service/api/v1/user/queryMyPage/\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://maicai\.api\.ddxq\.mobi/guide-service/userLike/flowData$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dashi\.163\.com/task-center-api/fapi/task/list$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://appconf\.mail\.163\.com/mailoperating/mailmaster/api/operator/get$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/aristotle/unrated_order_for_unreceived_tab\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/aristotle/query_order_list_tabs_element\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/aquarius/hungary/global/homepage\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/order_express_group\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/search_hotquery\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/zaire_biz/chat/resource/get_list_data\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/new_chat_group\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/alexa/goods/back_up\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/personal\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/brand-olay/goods_detail/bybt_guide\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/engels/reviews/require/append\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/my_order_group\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/likes\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/phantom/gbdbpdv/extra\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/manufacturer/cross/shortcut/list\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/dunkirk/liveactivity/push/create/url/report\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/growth/nagato/app/index/gather\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/engels/wait/receive/review\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/buffon/nasus/recommend\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://app-api\.smzdm\.com/util/loading\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://app-api\.smzdm\.com/mychannel/list$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://user-api\.smzdm\.com/vip/bottom_card_list\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://article-api\.smzdm\.com/publish/get_bubble\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://s-api\.smzdm\.com/sou/search_default_keyword\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://s-api\.smzdm\.com/sou/popup_coupon\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/advertise/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/payGuide/halfScreenMulti/(home|cache)\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/payGuide/tabPage\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://capis(-\d)?\.didapinche\.com/adbase
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://capis(-\d)?\.didapinche\.com/ad/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://capis(-?\w*)?\.didapinche\.com/publish/api/upgrade
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://www\.didapinche\.com/app/adstat/
+  status_code: 200
+  body: ''
+- match: (?i)^https://amap-aos-info-nogw\.amap\.com/ws/aos/alimama/splash_screen_rt
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5\.amap\.com/ws/valueadded/alimama/splash_screen\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-assets\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5\.amap\.com/ws/faas/amap-navigation/main-page-aiqs\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://ai\.amap\.com/v1/ai_rec/home_qs\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5-zb\.amap\.com/ws/promotion-web/resource(/home)?\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5\.amap\.com/ws/info_bff/rankingCard\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://m5\.amap\.com/ws/shield/search_business/process/marketingOperationStructured\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06])
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.fliggy\.crm\.screen\.(allresource|predict)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.alimama\.etao\.config\.query/.+?etao_advertise
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.alimusic\.common\.mobileservice\.startinit
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.etao\.noah\.query/.+tao_splash
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.film\.mtopadvertiseapi\.queryadvertise
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.o2o\.ad\.gateway\.get
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.idle\.home\.welcome
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.taobao\.com/gw/mtop\.trip\.activity\.querytmsresources
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://(?:gw|heic)\.alicdn\.com/imgextra/i\d/\d*/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.(volvo\.secondfloor\.getconfig|wireless\.home\.newface\.awesome\.get)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.user\.strategy\.list/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend\.list/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.near\.by\.corner\.info/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.buy\.feeds/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.shade/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https?://xyst\.yuanfudao\.com/iphone/splashesV\d
+  status_code: 200
+  body: ''
+body_rewrites:
+- response_regex:
+    match: (?i)^https?://cmds\.omesoft\.com/HypnotistWS\.asmx
+    find: <GetADResult>\.\*\?</GetADResult>
+    replace: <GetADResult>{"ret":0,"msg":"正常","err_code":0,"data":{"ad":[]}}</GetADResult>
+- response_jq:
+    match: (?i)^https?://api\.fenxianglife\.com/njia/index/popup/v2
+    filter: .data.list=[]
+- response_jq:
+    match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/homepage/initData/mini\?
+    filter: del(.data.bootpage, .data.bottom_bar_activity)
+- response_jq:
+    match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/userCenter/info\?
+    filter: del(.data.islandModule)
+- response_jq:
+    match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/userCenter/info\?
+    filter: del(.data.mainIcons.list[] | select(.indexKey == "coupon"))
+- response_jq:
+    match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/myhome/pagedetail\?
+    filter: .data.moduleList |= map(select(.tab != "myHomeDecorV4"))
+- response_jq:
+    match: (?i)^https://apps\.api\.ke\.com/platform/shellapp/homepage/feed\?
+    filter: .data.list |= map(select(.cardType == "houseContainer" or .cardType == "houseV2" or .cardType == "houseV3" or .cardType == "rentHouseDiscount" or .cardType == "decorationCase"))
+- response_jq:
+    match: (?i)^https://maicai\.api\.ddxq\.mobi/homeApi/categoriesNewDetail\?
+    filter: del(.data.ad_info)
+- response_jq:
+    match: (?i)^https://maicai\.api\.ddxq\.mobi/tool/getConfig\?
+    filter: del(.data.ai_enter_config)
+- response_jq:
+    match: (?i)^https?://maicai\.api\.ddxq\.mobi/homeApi/newDetails\?
+    filter: del(.data.top_advert_data, .data.suspension)
+- response_jq:
+    match: (?i)^https?://maicai\.api\.ddxq\.mobi/homeApi/newDetails\?
+    filter: .data.list |= map(select(has("capsule_freedom_zone") | not))
+- response_jq:
+    match: (?i)^https://maicai\.api\.ddxq\.mobi/guide-service/productApi/productDetail/info\?
+    filter: del(.data.detail.chatEntry)
+- response_jq:
+    match: (?i)^https?://maicai\.api\.ddxq\.mobi/homeApi/bottomNavi
+    filter: del(.data.adId?) | if (.data.bottom_list? | length > 0) then .data.bottom_list |= map(select(.type != "eatwhat")) else . end
+- response_jq:
+    match: (?i)^https?://maicai\.api\.ddxq\.mobi/homeApi/homeFlowDetail
+    filter: walk(if type == "object" and has("list") then .list |= map(if type == "object" and has("multi_advertise_data_list") then del(.multi_advertise_data_list) else . end) else . end)
+- response_jq:
+    match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/page/v2/conf\.do$
+    filter: del(.data.functionOperatorInfoList, .data.memberOperator, .data.activityTabInfoList)
+- response_jq:
+    match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/config/function\.do$
+    filter: .data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\?
+    filter: del(.result.dy_module.irregular_banner_dy, .result.icon_set, .result.search_bar_hot_query, .result.dy_module.irregular_banner_dy)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/alexa/homepage/hub\?
+    filter: .result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/search\?
+    filter: del(.expansion)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/philo/personal/hub\?
+    filter: del(.monthly_card_entrance, .personal_center_style_v2_vo, .icon_set.icons, .icon_set.top_personal_icons, .personal_banner)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/oak/integration/render\?
+    filter: del(.bottom_section_list, .ui.bottom_section, .ui.live_section.float_info)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/caterham/v3/query/order_detail_group\?
+    filter: del(.data.goods_list)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/order/
+    filter: del(.marketing_banner_vo, .shipping.banner_above_recommend)
+- response_jq:
+    match: (?i)^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\?
+    filter: .orders |= map(.order_buttons |= map(del(.order_growth_tip)))
+- response_jq:
+    match: (?i)^https://app-api\.smzdm\.com/util/update$
+    filter: .data.silence_local_push = 0 | .data.baichuan_redirect_switch = 0
+- response_jq:
+    match: (?i)^https://app-api\.smzdm\.com/util/update$
+    filter: del(.data.silence_local_push_msg, .data.video_cache_num_configs, .data.haojia_widget, .data.widget, .data.operation_float)
+- response_jq:
+    match: (?i)^https://app-api\.smzdm\.com/util/update$
+    filter: 'def r: if type=="object" then if has("ad_campaign_name") and (.ad_campaign_name|type=="string") and (.ad_campaign_name|test("\\S")) then empty else . end elif type=="array" then map(r) else . end; .data.operation_float |= map(map(r))'
+- response_jq:
+    match: (?i)^https://homepage-api\.smzdm\.com/v3/home\?
+    filter: .data.component |= map( if (.zz_content | type) == "array" then .zz_content |= map( select( ( (.ad_campaign_id? | type == "string" and length > 0) // false ) or ( (.tag? | type == "string" and length > 0) // false ) or ( (.model_type? == "ads" and (type == "string")) // false ) | not ) ) else . end ) | .data.component |= map( select(.zz_type == "circular_banner" or .zz_type == "filter" or .zz_type == "list") ) | .data.component |= map( .zz_content |= ( if type == "array" then map( if type == "object" and (.article_channel_type // "") == "questionnaire" then empty else . end ) else . end ) ) | del(.data.theme) | .data.component |= map( if .zz_content | type == "object" then .zz_content |= del(.circular_banner_option) else . end )
+- response_jq:
+    match: (?i)^https://haojia-api\.smzdm\.com/home/list\?
+    filter: del(.data.header_operation.theme)
+- response_jq:
+    match: (?i)^https://haojia-api\.smzdm\.com/home/list\?
+    filter: .data.rows |= map(select(.cell_type == "39001")) | .data.banner_v2 |= map(select(.cell_type == "21028"))
+- response_jq:
+    match: (?i)^https://haojia\.m\.smzdm\.com/detail_modul/user_related_modul\?
+    filter: del(.data.super_coupon)
+- response_jq:
+    match: (?i)^https://haojia\.m\.smzdm\.com/detail_modul/other_modul\?
+    filter: del(.data.banner)
+- response_jq:
+    match: (?i)^https://user-api\.smzdm\.com/vip$
+    filter: del(.data.activity_entrance_info, .data.big_banner, .data.top_banner, .data.banner_switch, .data.yaoqingshaiwu, .data.right_info)
+- response_jq:
+    match: (?i)^https://s-api\.smzdm\.com/sou/list_v10\?
+    filter: .data.rows |= map(select(.model_type != "ads")) | .data.top_aladdin |= map(select(has("ad") | not))
+- response_jq:
+    match: (?i)^https://s-api\.smzdm\.com/sou/filter/tags/hot_tags\?
+    filter: del(.data.search_faxian, .data.tonglan, .data.hongbao)
+- response_jq:
+    match: (?i)^https://s-api\.smzdm\.com/sou/filter/tags/hot_tags\?
+    filter: .data.hot_tab |= (if type == "array" then map(select(.search_method != "热点主题榜")) else . end) | if .data.hot_tab then .data.hot_tab |= map(if .search_method == "热搜榜搜索热榜" and .rows then .rows |= map(select(.pos != null and ((.pos | tonumber) != null))) else . end) else . end
+- response_jq:
+    match: (?i)^https://haojia-api\.smzdm\.com/detail/\d+\?
+    filter: del(.data.quan_log)
+- response_jq:
+    match: (?i)^https://haojia-cdn\.smzdm\.com/preload/\d+/fiphone/v\d+_\d+_\d+/wx\d+/im\d+/[0-9a-z]+/[0-9a-z]+\.json$
+    filter: del(.data.quan_log)
+- response_jq:
+    match: (?i)^https://post\.m\.smzdm\.com/ajax_app/ajax_get_footer_list\?
+    filter: del(.data.tuiguang_ad, .data.activity_banner)
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/shield/frogserver/aocs/updatable/1\?
+    filter: del(.data.adStatementConfig, .data.adCustomerRetainArchitecture, .data.adImEntryConfig, .data.adVenueConfig, .data.adPerfSwitch, .data.EndNaviC3AdCard, .data.infoCpcReport, .data.hotsaleConfig, .data.marketing_resource_config, .data.coupon_risk_asac, .data.commonCouponSceneLog, .data.sug_coupon_opt, .data.giftEntryConfig, .data.splashscreen, .data.SplashScreenControl, .data.splashview_config, .data.feedback_banner, .data.TrainOrderBanner, .data.nearby_business_popup, .data.shortcut_popup_frequency, .data.tel_retention_popup, .data.hotel_activity, .data.taxi_activity, .data.hotel_privilege, .data.sportsActivityConfig, .data.activity_qingke_contry_control, .data."920bestwishes", .data.custom_consultdata.widget_guide, .data.free_ride, .data.homepage_resource_config, .data.home_message_guide, .data.hotel_tipsicon, .data.sur_bar, .data.nearby_map_entry_guide, .data.comment_info, .data.small_biz_index, .data.small_biz_fun, .data.setpagesearch, .data.wallet)
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/shield/dsp/profile/index/nodefaasv3\?
+    filter: del(.data.tipData, .data.wallet) | .data.cardList |= map(select(.dataKey == "MineNewFootprintCard" or .dataKey == "MineNewBEntranceCardV4")) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_1) |= map(select(.id == 7 or .id == 8 or .id == 10 or .id == 17)) | (.data.cardList[] | select(.dataKey == "MineNewBEntranceCardV4") | .content.entranceList_2) |= map(select(.id == 32 or .id == 4 or .id == 9 or .id == 16 or .id == 14))
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/shield/scene/recommend\?
+    filter: del(.data.shadingWords)
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/shield/scene/recommend\?
+    filter: .data.toolsRecommend.data.default |= map(select(.id == 102 or .id == 103 or .id == 106 or .id == 151))
+- response_jq:
+    match: (?i)^https://sns\.amap\.com/ws/opc/tools/list\?
+    filter: (if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array") | .[] | select(type == "object")) |= del(.tips) else . end) | (if (type == "object") and ((.data | type) == "object") and ((.data.category | type) == "array") then (.data.category[] | select(type == "object") | .tools | select(type == "array")) |= map(select(if type == "object" then (((.id | type) == "string" and .id == "547") or ((.id | type) == "number" and .id == 547)) | not else true end)) else . end)
+- response_jq:
+    match: (?i)^https://info\.amap\.com/ws/c3frontend/af-search/search\?
+    filter: if (try (.data.modules.quickLink.data.list | type) catch null) == "array" then .data.modules.quickLink.data.list |= map(if type == "object" and (.badge | type) == "object" and (.badge | has("text")) then .badge.text = "" else . end) else . end
+- response_jq:
+    match: (?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\?
+    filter: del(.data.lubanData.skin, .data.lubanData.kingToolBoxBubble, .data.lubanData.popup)
+- response_jq:
+    match: (?i)^https://m5-zb\.amap\.com/ws/boss/car/order/content_info\?
+    filter: 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; (on_path(["data","lubanData","kingToolSort","dataList"]; "array"; map(if type == "object" then (if ((try (.biz | type) catch null) == "object" and (.biz | has("kingToolIdList"))) then (.biz.kingToolIdList |= (if type == "array" then map(select(IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar"))) else . end)) else . end) else . end))) | on_path(["data","lubanData","kingToolBox","dataList"]; "array"; map(select(if type == "object" then ((try (.biz | type) catch null) == "object" and (try (.biz.id | IN("dache_toolbox_GDIntercity","dache_toolbox_hitch","dache_toolbox_chauffeur","dache_toolbox_quality","dache_toolbox_charterCar")) catch false)) else false end)))'
+- response_jq:
+    match: (?i)^https://m5-zb\.amap\.com/ws/amap/hitch/passenger/content_info\?
+    filter: del(.data.lubanData.banner)
+- response_jq:
+    match: (?i)^https://center\.amap\.com/ws/amc/server/conv/raise_list\?
+    filter: 'def on_path($p; $t; f): if (try (getpath($p) | type == $t) catch false) then getpath($p) |= f else . end; on_path(["data","dataList"]; "array"; map(select(if type == "object" then (has("categoryId") or ((.data | type) == "object" and .data.id == "M_100007")) else false end)))'
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/shield/scene/recommend\?
+    filter: (if (try (.data.shadingWords.data.regions.content | type == "array") catch false) then .data.shadingWords.data.regions.content |= map(select(IN("quickLink","history","searchFind"))) else . end) | (if (try (.data.shadingWords.data.modules | type == "object") catch false) then .data.shadingWords.data.modules |= with_entries(select(.key == "searchFind")) else . end)
+- response_jq:
+    match: (?i)^https://info\.amap\.com/ws/shield/search_business/process/middleLayer/sug\?
+    filter: .tip_list |= map(select(.tip.task_tag == "common_content_general" or .tip.task_tag == "sp"))
+- response_jq:
+    match: (?i)^https://info\.amap\.com/ws/shield/search/poi/detail\?
+    filter: del(.data.modules.combineReviews.data.write_comment.btnRightTag, .data.modules.combineReviews.data.write_comment.title)
+- response_jq:
+    match: (?i)^https://m5\.amap\.com/ws/smartui/near_recommend\?
+    filter: del(.data.operation_activity)
+- response_jq:
+    match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=basicConfig
+    filter: (if (getpath(["data", "JDMessage", "socketmonitor"]) | type == "object" and has("isSocketEstablishedAhead")) then setpath(["data", "JDMessage", "socketmonitor", "isSocketEstablishedAhead"]; 0) else . end) | (if (getpath(["data", "JDMessage", "socketmonitor"]) | type == "object" and has("isSocketReport")) then setpath(["data", "JDMessage", "socketmonitor", "isSocketReport"]; 0) else . end) | (if (getpath(["data", "JDHttpToolKit", "httpdns"]) | type == "object" and has("httpdns")) then setpath(["data", "JDHttpToolKit", "httpdns", "httpdns"]; 0) else . end)
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.nextfresh/
+    filter: .data.homeTopList |= map(select(.sectionType == "kingkongDo")) | .data.sections |= map(select(.data.clickParam.args.cardType as $ct | $ct != "homeMultiBanner" and $ct != "mamaAD")) | .data.sections |= map(select((.template.name|type=="string")and(.template.name=="idlefish_home_new_commodity_card"or(.template.name|contains("fish_home_tags_item_card")))))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.widget\.refresh\.get/
+    filter: .data.homeTopList |= map(select(.sectionType == "kingkongDo"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.home\.whale\.modulet/
+    filter: .data.container.sections |= map(select(.template.name == "fish_home_miniapp"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.fun\.follow\.feed\.list/
+    filter: .data.sections|=map(select(.cardType==2001))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.community/
+    filter: .data.feedsList |= map(select(.template.name == "idlefish_home_new_commodity_card" or .template.name == "idlefish_home_new_content_card"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.newitem\.page/
+    filter: .data.sections |= map(select(.data.clickParam.args.cardType as $ct | $ct != "banner" and $ct != "mamaAD"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.flow\.plat\.section/
+    filter: .data.data.components |= map(select(.data and (.data|type=="object") and .data.template and (.data.template|type=="object") and .data.template.name and (.data.template.name|type=="string") and (.data.template.name|contains("fish_city_kingkong"))))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home\.top/
+    filter: .data.data.components |= map(select(.key == "fish_home_second_stage_top_cardV3"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home/
+    filter: .data.sections |= map(select((.template.cardEnum != "ads") and (.cardType == "common")))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/
+    filter: .data.container.sections |= map(select((.template.name? // "") | test("^my_fy[0-9]+_(header|user_info|trade|appraise|tools)$"))) | .data.container.sections |= map(.item |= (if .level and .level.exContent and (.level.exContent | has("tips")) then del(.level) else . end)) | .data.container.sections |= map(if .sectionBizCode=="entry2025" then .item.tool.exContent.tools |= [[.[][] | select(.exContent.id as $id | $id==5 or $id==39 or $id==6 or $id==30 or $id==29 or $id==2 or $id==32 or $id==3 or $id==1)] | sort_by(. as $item | ([5,39,6,30,29,2,32,3,1] | index($item.exContent.id))) | [range(0;length;5) as $i | .[$i:$i+5]]][] else . end) | del(.data.ability)
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.circle\.list/
+    filter: .data.circleList[]?.showInfo |= del(.titleImage, .atmosphereImageUrl) | .data.next.headList |= map(select(.bizCode == "main" or .bizCode == "market" or .bizCode == "IDLE_CIRCLE")) | del(.data.next.headList[]?.showInfo.rightTagImage)
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.magic\.home\.page\.list/
+    filter: del(.data.topList)
+- response_jq:
+    match: (?i)^https://g-acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search/
+    filter: .data.resultList |= map(if .data.item.main.exContent.dislikeFeedback.clickParam.args.bizType == "ad" then empty else . end)
+- response_jq:
+    match: (?i)^https://g-acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search/
+    filter: del(.data.resultPrefixBar)
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.discover/
+    filter: .data.resultList |= map(select(.type != "MarketHotSpot"))
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate/
+    filter: .data.cardList |= map(if has("cardData") and (.cardData | has("hotwords")) then .cardData |= del(.hotwords) else . end)
+- response_jq:
+    match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.trade\.full\.info/
+    filter: .data.components |= map(select(.render | . == "orderStatusVO" or . == "addressInfoVO" or . == "orderInfoVO"))
+scriptings:
+- http_response:
+    name: 移除扫码取件页面商品推荐及弹窗
+    match: (?i)^https://m\.pinduoduo\.net/mdkd/package\?from_app_scan
+    script_url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Resource/PinDuoDuo_remove_ads.js
+    body_required: true
+- http_response:
+    name: 移除京东广告
+    match: (?i)^https://api\.m\.jd\.com/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)
+    script_url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Script/JD_remove_ads.js
+    body_required: true
+- http_response:
+    name: 移除淘宝开屏广告
+    match: (?i)^https://guide-acs\.m\.taobao\.com/gw/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)
+    script_url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Script/Taobao_remove_ads.js
+    body_required: true
+- http_response:
+    name: 移除淘宝开屏广告
+    match: (?i)^https://poplayer\.template\.alibaba\.com/\w+\.json
+    script_url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Script/Taobao_remove_ads.js
+    body_required: true
+mitm:
+  ca_p12: egern.p12
+  ca_passphrase: egern
+  hostnames:
+    includes:
+    - appconf.mail.163.com
+    - msglb.91160.com
+    - ucdc2-upaas.uc.cn
+    - gw-cn.jiaoliuqu.com
+    - video-dsp.pddpic.com
+    - t-dsp.pinduoduo.com
+    - images.pinduoduo.com
+    - api.zcool.com.cn
+    - acs.m.goofish.com
+    - acs.m.taobao.com
+    - api-access.pangolin-sdk-toutiao*.com
+    - api-access.pangolin-sdk-toutiao.com
+    - api-mifit*.huami.com
+    - api-mifit-cn2.huami.com
+    - api-mifit.huami.com
+    - api-overmind.youdao.com
+    - api.ahmobile.cn
+    - api.angkeduo.com
+    - api.jr.mi.com
+    - api.m.mi.com
+    - api.pinduoduo.com
+    - api.wfdata.club
+    - apiwz.midukanshu.com
+    - app.zhoudamozi.com
+    - cdke.youdao.com
+    - conf-darwin.xycdn.com
+    - dict.youdao.com
+    - ecard.shenzhentong.com
+    - ether-pack.pangolin-sdk-toutiao.com
+    - gromore.pangolin-sdk-toutiao.com
+    - gw.alicdn.com
+    - gw.chuangkit.com
+    - hfapp-service.qweather.net
+    - home.mi.com
+    - home.umetrip.com
+    - img.allahall.com
+    - img.dailmo.com
+    - iyes.youku.com
+    - lfd?-analytics.bytescm.com
+    - lfd?-cdn-tos.bytescm.com
+    - m.qianbao.qq.com
+    - mercury-gateway.ixiaochuan.cn
+    - mob.mddcloud.com.cn
+    - mobads-pre-config.cdn.bcebos.com
+    - p0.pipi.cn
+    - qiye.gaoding.com
+    - sdk1xyajs.data.kuiniuca.com
+    - sfd?-fe-tos.pglstatp-toutiao.com
+    - sfo.mddcloud.com.cn
+    - shopapi.io.mi.com
+    - shealthyapi.senssun.com
+    - toblog.ctobsnssdk.com
+    - tower.ubixioe.com
+    - umerp.umetrip.com
+    - us.l.qq.com
+    - lanfanapp.com
+    - api.xiachufang.com
+    - api.xiangji.qq.com
+    - client.app.coc.10086.cn
+    - cdn.cmgadx.com
+    - qadx.qinlinad.com
+    - watch.iot.mi.com
+    - cdn.web.chelaile.net.cn
+    - d.socdm.com
+    - m.client.10010.com
+    - cmds.omesoft.com
+    - api.fenxianglife.com
+    - apps.api.ke.com
+    - 119.29.29.*
+    - maicai.api.ddxq.mobi
+    - user.api.ddxq.mobi
+    - dashi.163.com
+    - m.pinduoduo.net
+    - app-api.smzdm.com
+    - homepage-api.smzdm.com
+    - h5.smzdm.com
+    - haojia-api.smzdm.com
+    - haojia.m.smzdm.com
+    - user-api.smzdm.com
+    - article-api.smzdm.com
+    - s-api.smzdm.com
+    - haojia-cdn.smzdm.com
+    - post.m.smzdm.com
+    - marketing-aibox.v.mitvos.com
+    - capis*.didapinche.com
+    - www.didapinche.com
+    - amap-aos-info-nogw.amap.com
+    - m5.amap.com
+    - ai.amap.com
+    - m5-zb.amap.com
+    - center.amap.com
+    - sns.amap.com
+    - info.amap.com
+    - api.m.jd.com
+    - heic.alicdn.com
+    - guide-acs.m.taobao.com
+    - poplayer.template.alibaba.com
+    - g-acs.m.goofish.com
+    - xyst.yuanfudao.com
+modules:
+- url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
+  compat_arguments:
+    timeout: '500'
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Official/%E2%AD%90%EF%B8%8F%20BoxJs.official.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.egern.yaml
+  enabled: true
+default_subscription_group: 手动选择
+default_proxy_group: 手动选择
