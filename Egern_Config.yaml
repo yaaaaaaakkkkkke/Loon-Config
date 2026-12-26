@@ -5,7 +5,8 @@
 #   规则集：Repcz/Tool X branch 的 Egern 原生规则集（与 Loon 用的同一套 Repcz 规则源）
 # 内置插件：Egern Plugin/ 下 15 个去广告模块已全部内联（rules/url_rewrites/map_locals/body_rewrites/scriptings/mitm），
 #   不再需要单独订阅模块；若以后改插件，需重新生成本文件。
-# 外链模块保留：9 个 iBL3ND 小组件（天气/网速/流量/币价/彩票/油价/日历/倒数/汇率）+ Sub-Store / BoxJs / ScriptHub。
+# 外链模块保留：9 个 iBL3ND 小组件（和风天气/网速/流量/币价/彩票/油价/日历/倒数/汇率）+ Sub-Store / BoxJs / ScriptHub。
+# 和风天气 API Key 不入库（公开仓库），在 Egern 模块设置里本机填。
 # 更新：2026-12-26
 #
 # 订阅/导入：Egern → 配置 → 使用 URL 导入本文件
@@ -3103,9 +3104,10 @@ mitm:
     - g-acs.m.goofish.com
     - xyst.yuanfudao.com
 modules:
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/WeatherWdg.yaml
+- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Weather_Widget.yaml
   enabled: true
   compat_arguments:
+    weatherHost: qn4nmuwjyv.re.qweatherapi.com
     weatherCity: 上海
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.yaml
   enabled: true
