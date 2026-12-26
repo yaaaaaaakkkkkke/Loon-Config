@@ -1,0 +1,23 @@
+name: 小米音箱去广告
+description: 移除开屏广告、应用内横幅广告及弹窗广告。（转自可莉 KeLee 去广告插件）
+author: chou
+icon: https://hub.kelee.one/icons/app/XiaomiSpeaker.png
+map_locals:
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/advertise/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/payGuide/halfScreenMulti/(home|cache)\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://marketing-aibox\.v\.mitvos\.com/payGuide/tabPage\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+mitm:
+  hostnames:
+  - marketing-aibox.v.mitvos.com

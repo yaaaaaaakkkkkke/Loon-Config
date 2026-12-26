@@ -1,0 +1,31 @@
+name: 网易邮箱大师去广告
+description: 移除网易邮箱大师开屏广告、签到任务提醒，精简侧拉抽屉和我的页面。（转自可莉 KeLee 去广告插件）
+author: chou
+icon: https://hub.kelee.one/icons/app/MailMaster.png
+map_locals:
+- match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/http/urlConfig\.do$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://dashi\.163\.com/task-center-api/fapi/task/list$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https://appconf\.mail\.163\.com/mailoperating/mailmaster/api/operator/get$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+body_rewrites:
+- response_jq:
+    match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/page/v2/conf\.do$
+    filter: del(.data.functionOperatorInfoList, .data.memberOperator, .data.activityTabInfoList)
+- response_jq:
+    match: (?i)^https://appconf\.mail\.163\.com/mailmaster/api/config/function\.do$
+    filter: .data.config[] |= if .result.tools then .result.tools |= map(select(.name == "邮件追踪" or .name == "替身邮箱")) else . end | del(.data.config[] | select(.functionName == "Function-AD"))
+mitm:
+  hostnames:
+  - appconf.mail.163.com
+  - dashi.163.com
