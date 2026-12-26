@@ -3105,6 +3105,8 @@ mitm:
 modules:
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/WeatherWdg.yaml
   enabled: true
+  compat_arguments:
+    weatherCity: 上海
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.yaml
   enabled: true
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.yaml
@@ -3115,6 +3117,8 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.yaml
   enabled: true
+  env:
+    OIL_REGION: 上海
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.yaml
   enabled: true
 - url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.yaml
