@@ -579,9 +579,11 @@ rules:
 - domain:
     match: et.tanx.com
     policy: REJECT
+# 2026-12-26 放行：闲鱼「浏览商城有奖」任务页依赖，拦截会白屏
 - domain:
     match: df.tanx.com
     policy: REJECT
+    disabled: true
 - domain:
     match: opehs.tanx.com
     policy: REJECT

@@ -1351,6 +1351,7 @@ rules:
 - domain:
     match: df.tanx.com
     policy: REJECT
+    disabled: true
 - domain:
     match: opehs.tanx.com
     policy: REJECT
