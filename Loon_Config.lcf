@@ -123,27 +123,27 @@ updates.g.aaplimg.com = updates.cdn-apple.com.download.ks-cdn.com
 
 
 [Plugin]
-https://hub.kelee.one/plugins/Block_HTTPDNS.lpx, pin=true, enabled=true
-https://hub.kelee.one/plugins/BlockAdvertisers.lpx, pin=true, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/BlockAdvertisers.lpx, pin=true, enabled=true
 https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin, policy=PROXY, enabled=true
 https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin, policy=PROXY, enabled=true
 https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.loon.plugin, policy=PROXY, enabled=true
 https://raw.githubusercontent.com/SirilLM/siri-llm/main/Siri.LLM.lpx, enabled=true
-https://hub.kelee.one/plugins/Remove_ads_by_keli.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/Remove_ads_by_keli.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/xianyu.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/gaodeditu.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/didachuxing.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/jingdong.lpx, enabled=true
-https://hub.kelee.one/plugins/smzdm_remove_ads.lpx, enabled=true
-https://hub.kelee.one/plugins/MailMaster_remove_ads.lpx, enabled=true
-https://hub.kelee.one/plugins/XiaomiSpeaker_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/smzdm_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/MailMaster_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/XiaomiSpeaker_remove_ads.lpx, enabled=true
 https://axhani.pages.dev/refs/heads/main/Loon/Plugin/PingMe.plugin, enabled=true
-https://hub.kelee.one/plugins/AppleWeatherEnhancer.lpx, enabled=true
-https://hub.kelee.one/plugins/PinDuoDuo_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/AppleWeatherEnhancer.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/PinDuoDuo_remove_ads.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/taobao.lpx, enabled=true
 https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/xiaoyuan_ai.lpx, enabled=true
-https://hub.kelee.one/plugins/Beike_remove_ads.lpx, enabled=true
-https://hub.kelee.one/plugins/DingdongMaicai_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/Beike_remove_ads.lpx, enabled=true
+https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/guanggao/DingdongMaicai_remove_ads.lpx, enabled=true
 https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.plugin, enabled=false
 https://raw.githubusercontent.com/fmz200/wool_scripts/main/Loon/rule/rejectAd.list, enabled=false
 
