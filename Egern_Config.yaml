@@ -10,6 +10,9 @@
 # 更新：2026-12-26
 #
 # 订阅/导入：Egern → 配置 → 使用 URL 导入本文件
+# 订阅：Egern → 工具 → 策略组 → 「机场订阅」→ 订阅链接 换成自己的订阅地址；
+#   或机场一键导入（egern:/subscriptions/new?url=...）自动落到该组。
+#   节点流向：机场订阅 → 手动选择 → 6 个地区组。
 #
 ipv6: false
 allow_external_connections: true
@@ -78,9 +81,16 @@ policy_groups:
     - 韩国节点
     - 新国节点
     - 美国节点
+- external:
+    name: 机场订阅
+    type: select
+    urls:
+    - https://example.com/replace-with-your-subscription
+    filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
 - select:
     name: 手动选择
-    policies: []
+    policies:
+    - 机场订阅
     flatten: true
     filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
 - smart:
@@ -3135,5 +3145,5 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.egern.yaml
   enabled: true
-default_subscription_group: 手动选择
+default_subscription_group: 机场订阅
 default_proxy_group: 手动选择
