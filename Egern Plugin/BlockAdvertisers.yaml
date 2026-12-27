@@ -3,6 +3,20 @@ description: 此插件是所有去广告插件的依赖，只针对广告平台�
 author: Loon-Config
 icon: https://hub.kelee.one/icons/website/TencentAd.png
 rules:
+# 个人放行 2026-12-27：闲鱼「浏览商城有奖」是穿山甲激励广告，任务页依赖以下域名，拦截会白屏
+# （必须排在下面 domain_keyword: pangolin / pglstatp 之前）
+- domain_suffix:
+    match: pangolin-sdk-toutiao.com
+    policy: DIRECT
+- domain_suffix:
+    match: pangolin-sdk-toutiao1.com
+    policy: DIRECT
+- domain_suffix:
+    match: pangolin-sdk-toutiao-b.com
+    policy: DIRECT
+- domain_suffix:
+    match: pglstatp-toutiao.com
+    policy: DIRECT
 - domain_keyword:
     match: adstrategy
     policy: REJECT

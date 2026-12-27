@@ -785,6 +785,18 @@ rules:
 - domain:
     match: httpdns.zybang.com
     policy: REJECT
+- domain_suffix:
+    match: pangolin-sdk-toutiao.com
+    policy: DIRECT
+- domain_suffix:
+    match: pangolin-sdk-toutiao1.com
+    policy: DIRECT
+- domain_suffix:
+    match: pangolin-sdk-toutiao-b.com
+    policy: DIRECT
+- domain_suffix:
+    match: pglstatp-toutiao.com
+    policy: DIRECT
 - domain_keyword:
     match: adstrategy
     policy: REJECT

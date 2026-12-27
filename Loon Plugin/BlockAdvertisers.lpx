@@ -11,6 +11,12 @@
 #!date=2026-10-02 13:57:49
 
 [Rule]
+# 个人放行 2026-12-27：闲鱼「浏览商城有奖」是穿山甲激励广告，任务页依赖以下域名，拦截会白屏
+DOMAIN-SUFFIX, pangolin-sdk-toutiao.com, DIRECT
+DOMAIN-SUFFIX, pangolin-sdk-toutiao1.com, DIRECT
+DOMAIN-SUFFIX, pangolin-sdk-toutiao-b.com, DIRECT
+DOMAIN-SUFFIX, pglstatp-toutiao.com, DIRECT
+
 # 通用广告
 DOMAIN-KEYWORD, adstrategy, REJECT
 
