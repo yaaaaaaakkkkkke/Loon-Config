@@ -5,9 +5,11 @@
 #   规则集：Repcz/Tool X branch 的 Egern 原生规则集（与 Loon 用的同一套 Repcz 规则源）
 # 内置插件：Egern Plugin/ 下 15 个去广告模块已全部内联（rules/url_rewrites/map_locals/body_rewrites/scriptings/mitm），
 #   不再需要单独订阅模块；若以后改插件，需重新生成本文件。
-# 外链模块保留：9 个 iBL3ND 小组件（和风天气/网速/流量/币价/彩票/油价/日历/倒数/汇率）+ Sub-Store / BoxJs / ScriptHub。
-# 和风天气 API Key 不入库（公开仓库），在 Egern 模块设置里本机填。
-# 更新：2026-12-26
+# 外链模块保留：3 个工具模块（Sub-Store / BoxJs / ScriptHub）。
+# 小组件：9 个 iBL3ND 小组件已内联到 scriptings(generic) + 顶层 widgets（不走 modules）：
+#   和风天气/网速/流量/币价/彩票/油价/日历/倒数/汇率；参数在各 widget 的 env 里。
+# 和风天气 API Key 不入库（公开仓库），在 Egern 小组件 qweather 的 env 里填 KEY。
+# 更新：2026-12-27
 #
 # 订阅/导入：Egern → 配置 → 使用 URL 导入本文件
 # 订阅：Egern → 工具 → 策略组 → 「机场订阅」→ 订阅链接 换成自己的订阅地址；
@@ -3009,6 +3011,96 @@ scriptings:
     match: (?i)^https://poplayer\.template\.alibaba\.com/\w+\.json
     script_url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Script/Taobao_remove_ads.js
     body_required: true
+- generic:
+    name: qweather
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Weather_Widget.JS
+- generic:
+    name: netspeed
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.JS
+    timeout: 60
+- generic:
+    name: sub-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.JS
+    timeout: 60
+- generic:
+    name: crypto
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.JS
+    timeout: 30
+- generic:
+    name: lottery
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.JS
+    timeout: 30
+- generic:
+    name: oil-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.JS
+    timeout: 30
+- generic:
+    name: cn-cal
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.JS
+    timeout: 30
+- generic:
+    name: holiday-countdown
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.js
+    timeout: 30
+- generic:
+    name: fx-rate
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.JS
+    timeout: 60
+widgets:
+- name: qweather
+  script_name: qweather
+  env:
+    KEY: ''
+    API_HOST: qn4nmuwjyv.re.qweatherapi.com
+    LOCATION: 上海
+    USER_NAME: ''
+- name: netspeed
+  script_name: netspeed
+- name: sub-widget
+  script_name: sub-widget
+  env:
+    NAME1: ''
+    URL1: ''
+    RESET1: ''
+    NAME2: ''
+    URL2: ''
+    RESET2: ''
+    NAME3: ''
+    URL3: ''
+    RESET3: ''
+    NAME4: ''
+    URL4: ''
+    RESET4: ''
+    NAME5: ''
+    URL5: ''
+    RESET5: ''
+- name: crypto
+  script_name: crypto
+  env:
+    btcType: BTC,ETH,BNB
+- name: lottery
+  script_name: lottery
+  env:
+    彩票类型: 七星彩
+- name: oil-widget
+  script_name: oil-widget
+  env:
+    OIL_REGION: 上海
+    OIL_NOTIFY: 'true'
+- name: cn-cal
+  script_name: cn-cal
+- name: holiday-countdown
+  script_name: holiday-countdown
+  env:
+    SHOW_HOLIDAYS: 'true'
+    SHOW_TERMS: 'true'
+    SHOW_TRADITIONAL: 'true'
+- name: fx-rate
+  script_name: fx-rate
+  env:
+    CURRENCIES: USD,EUR,GBP,AUD,CAD,CHF,AED,MYR
+    BASE: CNY
+    AMOUNT: '100'
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern
@@ -3114,29 +3206,6 @@ mitm:
     - g-acs.m.goofish.com
     - xyst.yuanfudao.com
 modules:
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Weather_Widget.yaml
-  enabled: true
-  compat_arguments:
-    weatherHost: qn4nmuwjyv.re.qweatherapi.com
-    weatherCity: 上海
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.yaml
-  enabled: true
-  env:
-    OIL_REGION: 上海
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.yaml
-  enabled: true
 - url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
   compat_arguments:
     timeout: '500'
