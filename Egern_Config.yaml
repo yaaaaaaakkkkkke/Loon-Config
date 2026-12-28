@@ -9,7 +9,9 @@
 # 小组件：9 个 iBL3ND 小组件已内联到 scriptings(generic) + 顶层 widgets（不走 modules）：
 #   和风天气/网速/流量/币价/彩票/油价/日历/倒数/汇率；参数在各 widget 的 env 里。
 # 和风天气 API Key 不入库（公开仓库），在 Egern 小组件 qweather 的 env 里填 KEY。
-# 更新：2026-12-27
+# 更新：2026-12-28（与 Loon_Config.lcf 对照同步：策略组顺序、Domestic-DNS 补 223.6.6.6、modules 补全插件清单）
+# 注意：15 个去广告插件已内联生效，modules 中对应条目 enabled: false 仅作清单/顺序对照，
+#   若要改用模块订阅，先移除内联的 rules/url_rewrites/map_locals/body_rewrites/scriptings 插件段再启用，避免重复生效。
 #
 # 订阅/导入：Egern → 配置 → 使用 URL 导入本文件
 # 订阅：Egern → 工具 → 策略组 → 「机场订阅」→ 订阅链接 换成自己的订阅地址；
@@ -52,6 +54,7 @@ dns:
     - https://dns.alidns.com/dns-query
     - 223.5.5.5
     - 119.29.29.29
+    - 223.6.6.6
     Proxy-DNS:
     - https://1.1.1.1/dns-query
     - https://8.8.8.8/dns-query
@@ -75,14 +78,14 @@ policy_groups:
 - select:
     name: PROXY
     policies:
-    - 手动选择
-    - DIRECT
     - 香港节点
     - 日本节点
     - 台湾节点
-    - 韩国节点
     - 新国节点
     - 美国节点
+    - 韩国节点
+    - 手动选择
+    - DIRECT
 - external:
     name: 机场订阅
     type: select
@@ -93,6 +96,7 @@ policy_groups:
     name: 手动选择
     policies:
     - 机场订阅
+    - DIRECT
     flatten: true
     filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
 - smart:
@@ -146,8 +150,8 @@ policy_groups:
     - DIRECT
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -156,8 +160,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -166,8 +170,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -176,8 +180,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -186,8 +190,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -196,8 +200,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -206,8 +210,8 @@ policy_groups:
     policies:
     - PROXY
     - 香港节点
-    - 日本节点
     - 台湾节点
+    - 日本节点
     - 韩国节点
     - 新国节点
     - 美国节点
@@ -3218,6 +3222,11 @@ mitm:
     - g-acs.m.goofish.com
     - xyst.yuanfudao.com
 modules:
+# 与 Loon [Plugin] 顺序一致；置顶拦截器在前。已内联的 15 个去广告插件 enabled: false（见文件头说明）
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Block_HTTPDNS.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/BlockAdvertisers.yaml
+  enabled: false
 - url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
   compat_arguments:
     timeout: '500'
@@ -3226,5 +3235,33 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.egern.yaml
   enabled: true
+# Siri大模型：无 Egern 版 yaml，未同步
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Remove_ads_by_keli.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/xianyu.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/gaodeditu.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/didachuxing.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/jingdong.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/smzdm_remove_ads.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/MailMaster_remove_ads.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/XiaomiSpeaker_remove_ads.yaml
+  enabled: false
+# PingMe / AppleWeatherEnhancer：无 Egern 版 yaml，未同步
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/PinDuoDuo_remove_ads.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/taobao.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/xiaoyuan_ai.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Beike_remove_ads.yaml
+  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/DingdongMaicai_remove_ads.yaml
+  enabled: false
 default_subscription_group: 机场订阅
 default_proxy_group: 手动选择
