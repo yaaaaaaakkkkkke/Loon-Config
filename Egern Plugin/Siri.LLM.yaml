@@ -1,0 +1,71 @@
+# 由 Loon 版 Siri.LLM.lpx 转换（2026-12-28）
+# 注意：脚本为 Loon 版 JS 且依赖大量插件参数，Egern 脚本 API 与参数传递方式不同，
+# 脚本本身大概率需要适配，未实测。参数默认值已写入 compat_arguments。
+name: Siri 大模型
+description: 把 Siri 的通用问答和画图改成用你自己的大模型，写作工具和视觉智能也一并接管，每一项都能单独开关。支持 Grok / Claude / ChatGPT / Gemini / DeepSeek 和 OpenAI 兼容中转，设置面板里还能添加自己的服务商。密钥和模型名可以在插件参数里填，也可以在设置面板里改：iOS 设置 > 千问 > 反馈与申诉。
+author: baby
+icon: https://raw.githubusercontent.com/SirilLM/siri-llm/main/icons/siri-llm.png
+compat_arguments:
+  Provider: grok
+  GrokKey: ''
+  GrokModel: grok-4.7
+  ClaudeKey: ''
+  ClaudeModel: claude-sonnet-5-5
+  OpenAIKey: ''
+  OpenAIModel: gpt-6-luna
+  GeminiKey: ''
+  GeminiModel: gemini-3.5-flash-lite
+  DeepSeekKey: ''
+  DeepSeekModel: deepseek-flash
+  RelayURL: ''
+  RelayKey: ''
+  RelayModel: ''
+  RelayFormat: openai
+  ThinkingLevel: ''
+  WebSearch: '0'
+  ImageProvider: ''
+  ImageEditURL: ''
+  ImageModel: ''
+  ImageThinkingLevel: ''
+  SystemPrompt: ''
+  ComposePrompt: ''
+  VisionPrompt: ''
+  MaxTokens: ''
+  Timeout: '60'
+  Policy: ''
+  AccountText: '{model} · {balance}'
+  ImageProtocol: sync
+  ImageWait: '20'
+  EnableChat: '1'
+  EnableCompose: '1'
+  EnableVision: '1'
+  EnableAccount: '1'
+  LogLevel: WARN
+scriptings:
+- http_request:
+    name: Siri 对话
+    match: ^https://prod-yabuli\.qianwen\.com/v1/sessions/(?:[\w-]+/)?responses(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.request.js
+    timeout: 120
+    body_required: true
+- http_request:
+    name: 账号名
+    match: ^https://oauth2-open\.qianwen\.com/gateway/oauth2/me(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.account.js
+    timeout: 30
+- http_request:
+    name: 本地图片
+    match: ^https://yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com/yabuli/image-generation/prod/final/siri-llm/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.image.js
+    timeout: 30
+- http_request:
+    name: 设置面板
+    match: ^https://oauth2-open\.qianwen\.com(?:/gateway/oauth/banned(?:\?.*)?|/siri-llm/.*)$
+    script_url: https://raw.githubusercontent.com/SirilLM/siri-llm/main/dist/SiriLLM.web.js
+    timeout: 70
+    body_required: true
+mitm:
+  hostnames:
+  - prod-yabuli.qianwen.com
+  - oauth2-open.qianwen.com
+  - yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com

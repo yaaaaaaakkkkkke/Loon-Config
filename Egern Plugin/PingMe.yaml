@@ -1,0 +1,39 @@
+# 由 Loon 版 PingMe.plugin 转换（2026-12-28）
+# 注意：签到脚本为 Loon 版 JS，Egern 脚本 API 不同，可能需要适配，未实测。
+# Loon 的开关参数（arg1-arg4）在 Egern 无对应，靠模块/脚本启停控制。
+name: PingMe&WeTalk
+description: PingMe跟WeTalk每日签到，支持多账号。分流指定到包含所有节点的round-robin策略组。多账号使用方法：打开获取token开关登录不同的账号，点击我的页面。不要从app里面直接退出登录，卸载app重新安装，登录另一个需要签到的账号，以此类推
+author: 怎么肥事, luckyday
+icon: https://raw.githubusercontent.com/axhani/icon/refs/heads/main/pingme&wetalk.png
+compat_arguments:
+  PM定时: '0 8,20 * * *'
+  WT定时: '30 8,20 * * *'
+rules:
+- domain:
+    match: api.pingmeapp.net
+    policy: PROXY
+scriptings:
+- schedule:
+    name: PingMe签到任务
+    cron: '0 8,20 * * *'
+    script_url: https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/PingMe.js
+    timeout: 600
+- schedule:
+    name: WeTalk签到任务
+    cron: '30 8,20 * * *'
+    script_url: https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/WeTalk.js
+    timeout: 600
+- http_request:
+    name: PingMe (token）
+    match: ^https://api\.pingmeapp\.net/app/queryBalanceAndBonus
+    script_url: https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/PingMe.js
+    timeout: 300
+- http_request:
+    name: WeTalk（token）
+    match: ^https://api\.wetalkapp\.com/app/queryBalanceAndBonus
+    script_url: https://luckyday.kdns.fr/refs/heads/main/Script%20/Tasks/WeTalk.js
+    timeout: 300
+mitm:
+  hostnames:
+  - api.pingmeapp.net
+  - api.wetalkapp.com

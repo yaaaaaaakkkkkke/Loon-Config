@@ -1,0 +1,52 @@
+# 由 Loon 版 AppleWeatherEnhancer.lpx 转换（2026-12-28）
+# 注意：脚本为 Loon/NSRingo WeatherKit bundle，参数经 compat_arguments/env 传入，
+# Egern 脚本 API 与 Loon 不同，脚本本身可能需要适配，未实测。
+name: Apple天气增强
+description: 解锁Apple天气的全部功能、替换空气质量数据源、添加下一小时降水数据、添加天气数据。
+author: VirgilClyne, WordlessEcho, 001
+icon: https://hub.kelee.one/icons/app/AppleWeather.png
+compat_arguments:
+  Weather.Provider: ColorfulClouds
+  NextHour.Provider: ColorfulClouds
+  AirQuality.Calculate.Algorithm: EU_EAQI
+  API.ColorfulClouds.Token: ''
+  API.QWeather.Host: devapi.qweather.com
+  API.QWeather.Token: ''
+  API.WAQI.Token: ''
+  Storage: Argument
+  LogLevel: WARN
+rules:
+- domain:
+    match: weather-analytics-events.apple.com
+    policy: REJECT
+- domain:
+    match: tether.edge.apple
+    policy: REJECT
+- domain_suffix:
+    match: tthr.apple.com
+    policy: REJECT
+- and:
+    match:
+    - or:
+        match:
+        - ip_asn:
+            match: '714'
+        - ip_asn:
+            match: '6185'
+    - protocol:
+        match: quic
+    policy: REJECT
+scriptings:
+- http_response:
+    name: 天气可用性响应
+    match: (?i)^https?://weatherkit\.apple\.com/api/v1/availability/
+    script_url: https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js
+    body_required: true
+- http_response:
+    name: 天气响应
+    match: (?i)^https?://weatherkit\.apple\.com/api/v2/weather/
+    script_url: https://github.com/NSRingo/WeatherKit/releases/download/v3.1.0/response.bundle.js
+    body_required: true
+mitm:
+  hostnames:
+  - weatherkit.apple.com
