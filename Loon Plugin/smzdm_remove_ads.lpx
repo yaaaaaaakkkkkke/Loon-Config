@@ -13,6 +13,9 @@
 [Rule]
 # 广告下发
 DOMAIN, adx-api.zdmimg.com, REJECT
+# 个人增补 2026-12-30：抓包发现开屏/信息流广告经第三方广告 SDK 下发（roiplus、adhuanxiao），原插件未拦
+DOMAIN-SUFFIX, roiplusad.com, REJECT
+DOMAIN-SUFFIX, adhuanxiao.com, REJECT
 
 [Rewrite]
 # 开屏广告

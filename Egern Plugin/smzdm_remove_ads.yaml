@@ -6,6 +6,13 @@ rules:
 - domain:
     match: adx-api.zdmimg.com
     policy: REJECT
+# 个人增补 2026-12-30：抓包发现开屏/信息流广告经第三方广告 SDK 下发（roiplus、adhuanxiao），原插件未拦
+- domain_suffix:
+    match: roiplusad.com
+    policy: REJECT
+- domain_suffix:
+    match: adhuanxiao.com
+    policy: REJECT
 url_rewrites:
 - match: (?i)^https://h5\.smzdm\.com/user/coupon/coupon_list\?
   location: http://reject/
