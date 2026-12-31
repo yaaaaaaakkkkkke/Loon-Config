@@ -335,11 +335,13 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/DingdongMaicai_remove_ads.yaml
   enabled: true
-- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/AppleWeatherEnhancer.yaml
-  enabled: false
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/WeTalk.yaml
+  enabled: true
 - url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/PingMe.yaml
-  enabled: false
+  enabled: true
 - url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Siri.LLM.yaml
+  enabled: true
+- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/AppleWeatherEnhancer.yaml
   enabled: false
 - url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
   compat_arguments:
