@@ -3,7 +3,8 @@
 #   策略组 208 → 16：可见 PROXY / AiTk节点 / 手动选择 / 6 地区组；隐藏应用组 TK/X/Ai/TG/IG/YT/DY
 #   PROXY、AiTk节点 的 policies 同步裁掉已删除的国家组
 #   DNS、规则集（Ai-Tk.yaml / direct.yaml / LAN.yaml / yfamilys 各应用规则）原样保留
-# 小组件：沿用上游 9 个小组件模块（中国天气网 WeatherWdg 无需 Key）；天气城市、油价地区 = 上海
+# 小组件：9 个 iBL3ND 小组件内联在 scriptings(generic) + 顶层 widgets（走 modules 会留在「模块」分类）；
+#   中国天气网版无需 Key，天气城市、油价地区 = 上海
 # 插件：本仓库 Egern Plugin/ 的 15 个去广告模块以 URL 引用（依赖类 Block_HTTPDNS / BlockAdvertisers 排最前）；
 #   AppleWeatherEnhancer / PingMe / Siri.LLM 为 Loon 脚本转换、未适配，默认 enabled: false
 # 工具模块：Sub-Store / BoxJs / ScriptHub
@@ -232,6 +233,95 @@ rules:
     disabled: false
 - default:
     policy: PROXY
+scriptings:
+- generic:
+    name: weathercn
+    script_url: https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/WeatherWdg.js
+- generic:
+    name: netspeed
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.JS
+    timeout: 60
+- generic:
+    name: sub-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.JS
+    timeout: 60
+- generic:
+    name: crypto
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.JS
+    timeout: 30
+- generic:
+    name: lottery
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.JS
+    timeout: 30
+- generic:
+    name: oil-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.JS
+    timeout: 30
+- generic:
+    name: cn-cal
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.JS
+    timeout: 30
+- generic:
+    name: holiday-countdown
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.js
+    timeout: 30
+- generic:
+    name: fx-rate
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.JS
+    timeout: 60
+widgets:
+- name: weathercn
+  script_name: weathercn
+  env:
+    CITY: 上海
+    USER_NAME: ''
+- name: netspeed
+  script_name: netspeed
+- name: sub-widget
+  script_name: sub-widget
+  env:
+    NAME1: ''
+    URL1: ''
+    RESET1: ''
+    NAME2: ''
+    URL2: ''
+    RESET2: ''
+    NAME3: ''
+    URL3: ''
+    RESET3: ''
+    NAME4: ''
+    URL4: ''
+    RESET4: ''
+    NAME5: ''
+    URL5: ''
+    RESET5: ''
+- name: crypto
+  script_name: crypto
+  env:
+    btcType: BTC,ETH,BNB
+- name: lottery
+  script_name: lottery
+  env:
+    彩票类型: 七星彩
+- name: oil-widget
+  script_name: oil-widget
+  env:
+    OIL_REGION: 上海
+    OIL_NOTIFY: 'true'
+- name: cn-cal
+  script_name: cn-cal
+- name: holiday-countdown
+  script_name: holiday-countdown
+  env:
+    SHOW_HOLIDAYS: 'true'
+    SHOW_TERMS: 'true'
+    SHOW_TRADITIONAL: 'true'
+- name: fx-rate
+  script_name: fx-rate
+  env:
+    CURRENCIES: USD,EUR,GBP,AUD,CAD,CHF,AED,MYR
+    BASE: CNY
+    AMOUNT: '100'
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern
@@ -272,29 +362,6 @@ modules:
   enabled: false
 - url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Siri.LLM.yaml
   enabled: false
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/WeatherWdg.yaml
-  compat_arguments:
-    weatherCity: 上海
-    weatherUserName: ''
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.yaml
-  env:
-    OIL_REGION: 上海
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.yaml
-  enabled: true
 - url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
   compat_arguments:
     timeout: '500'
