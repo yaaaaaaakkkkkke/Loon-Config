@@ -7,11 +7,13 @@
 #   TikTok.list + Ai 两条合并为 IBL3ND/rule 的 Ai-Tk.yaml 一条（AI+TikTok+虚拟货币）→ AiTk节点；
 #   DouYin/X/Telegram/YouTube/Instagram/Cloudflare 不再单独成组，收敛到
 #   direct.yaml/GeoIP CN → DIRECT、其余默认 → PROXY；DNS 转发里的 AppleDirect.list 同样移除。
-# 油价/天气默认定位：上海（Oil_Widget 的 OIL_REGION、WeatherWdg 的 weatherCity）。
+# 小组件不在 modules 里：9 个 IBL3ND 小组件（天气/网速/订阅流量/币价/彩票/油价/日历/
+#   倒数/汇率）已内联到顶层 scriptings(generic) + widgets，参数在各 widget 的 env 里改。
+# 油价/天气默认定位：上海（oil-widget 的 OIL_REGION、weathercn 的 CITY）。
 # 插件：Egern Plugin/ 下 18 个模块全部加载，15 个去广告模块 enabled: true（拦截器置顶）；
 #   AppleWeatherEnhancer / PingMe / Siri.LLM 三个是 Loon 脚本转换骨架、参数未接通且未实测，
 #   先 enabled: false 占位，确认可用后再打开，避免新配置一导入就报错。
-# IBL3ND 原版模块（YouTube/Telegram/小组件/Sub-Store/BoxJs/Script-Hub 等）保留在插件之后。
+# IBL3ND 原版非小组件模块（YouTube/Telegram/Sub-Store/BoxJs/Script-Hub 等）保留在插件之后。
 # 订阅：导入本配置后在 Egern 里添加自己的订阅，节点落入「手动选择」，
 #   6 个地区组按名称自动筛选；本文件不含任何订阅链接。
 # 与现有 Egern_Config.yaml 并存，互不覆盖；用哪个就用哪个的 raw 链接导入。
@@ -161,6 +163,95 @@ rules:
     disabled: false
 - default:
     policy: PROXY
+scriptings:
+- generic:
+    name: weathercn
+    script_url: https://raw.githubusercontent.com/IBL3ND/js/refs/heads/main/WeatherWdg.js
+- generic:
+    name: netspeed
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.JS
+    timeout: 60
+- generic:
+    name: sub-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.JS
+    timeout: 60
+- generic:
+    name: crypto
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.JS
+    timeout: 30
+- generic:
+    name: lottery
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.JS
+    timeout: 30
+- generic:
+    name: oil-widget
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.JS
+    timeout: 30
+- generic:
+    name: cn-cal
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.JS
+    timeout: 30
+- generic:
+    name: holiday-countdown
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.js
+    timeout: 30
+- generic:
+    name: fx-rate
+    script_url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.JS
+    timeout: 60
+widgets:
+- name: weathercn
+  script_name: weathercn
+  env:
+    CITY: 上海
+    USER_NAME: ''
+- name: netspeed
+  script_name: netspeed
+- name: sub-widget
+  script_name: sub-widget
+  env:
+    NAME1: ''
+    URL1: ''
+    RESET1: ''
+    NAME2: ''
+    URL2: ''
+    RESET2: ''
+    NAME3: ''
+    URL3: ''
+    RESET3: ''
+    NAME4: ''
+    URL4: ''
+    RESET4: ''
+    NAME5: ''
+    URL5: ''
+    RESET5: ''
+- name: crypto
+  script_name: crypto
+  env:
+    btcType: BTC,ETH,BNB
+- name: lottery
+  script_name: lottery
+  env:
+    彩票类型: 七星彩
+- name: oil-widget
+  script_name: oil-widget
+  env:
+    OIL_REGION: 上海
+    OIL_NOTIFY: 'true'
+- name: cn-cal
+  script_name: cn-cal
+- name: holiday-countdown
+  script_name: holiday-countdown
+  env:
+    SHOW_HOLIDAYS: 'true'
+    SHOW_TERMS: 'true'
+    SHOW_TRADITIONAL: 'true'
+- name: fx-rate
+  script_name: fx-rate
+  env:
+    CURRENCIES: USD,EUR,GBP,AUD,CAD,CHF,AED,MYR
+    BASE: CNY
+    AMOUNT: '100'
 mitm:
   ca_p12: egern.p12
   ca_passphrase: egern
@@ -215,29 +306,6 @@ modules:
     jumpAhead: 'true'
     blockStore: 'true'
     nativeDownload: 'true'
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/WeatherWdg.yaml
-  enabled: true
-  compat_arguments:
-    weatherCity: 上海
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/NetSpeed_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Sub_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Crypto_Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Lottery-Widget.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Oil_Widget.yaml
-  enabled: true
-  env:
-    OIL_REGION: 上海
-    OIL_NOTIFY: 'true'
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/CN_Cal.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/Holiday_Countdown.yaml
-  enabled: true
-- url: https://raw.githubusercontent.com/IBL3ND/module/refs/heads/main/FX_Rate.yaml
   enabled: true
 - name: iTunes-系列解锁合集
   url: http://script.hub/file/_start_/https://raw.githubusercontent.com/chxm1023/Rewrite/main/iTunes.js/_end_/iTunes.sgmodule?type=qx-rewrite&target=surge-module&del=true&jqEnabled=true
