@@ -2,14 +2,14 @@
 # 骨架来自 IBL3ND/Egern 的 iBL3ND-DNS.yaml；分流与策略组对应仓库 Loon_Config.lcf
 #   地区：香港/日本/台湾/韩国/新国/美国 6 组（smart 自动筛节点）+ 手动选择 + PROXY
 #   应用组：Apple / Telegram / GitHub / Google / Microsoft / YouTube / X / Ai-Tk-Crypto
-#   规则集：Repcz/Tool X branch 的 Egern 原生规则集（与 Loon 用的同一套 Repcz 规则源）
+#   规则集：Repcz/Tool X branch 的 Egern 原生规则集；AI/TikTok/Crypto 合并为 IBL3ND/rule 的 Ai-Tk.yaml
 # 内置插件：Egern Plugin/ 下 15 个去广告模块已全部内联（rules/url_rewrites/map_locals/body_rewrites/scriptings/mitm），
 #   不再需要单独订阅模块；若以后改插件，需重新生成本文件。
 # 外链模块保留：3 个工具模块（Sub-Store / BoxJs / ScriptHub）。
 # 小组件：9 个 iBL3ND 小组件已内联到 scriptings(generic) + 顶层 widgets（不走 modules）：
 #   和风天气/网速/流量/币价/彩票/油价/日历/倒数/汇率；参数在各 widget 的 env 里。
 # 和风天气 API Key 不入库（公开仓库），在 Egern 小组件 qweather 的 env 里填 KEY。
-# 更新：2026-12-28（与 Loon_Config.lcf 对照同步：策略组顺序、Domestic-DNS 补 223.6.6.6、modules 补全插件清单）
+# 更新：2026-12-31（AI/TikTok/Crypto 三规则集合并为 IBL3ND/rule 的 Ai-Tk.yaml）
 # 注意：15 个去广告插件已内联生效，modules 中对应条目 enabled: false 仅作清单/顺序对照，
 #   若要改用模块订阅，先移除内联的 rules/url_rewrites/map_locals/body_rewrites/scriptings 插件段再启用，避免重复生效。
 #
@@ -2057,13 +2057,7 @@ rules:
     match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Apple.yaml
     policy: Apple
 - rule_set:
-    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/AI.yaml
-    policy: Ai-Tk-Crypto
-- rule_set:
-    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/TikTok.yaml
-    policy: Ai-Tk-Crypto
-- rule_set:
-    match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Crypto.yaml
+    match: https://raw.githubusercontent.com/IBL3ND/rule/refs/heads/main/Ai-Tk.yaml
     policy: Ai-Tk-Crypto
 - rule_set:
     match: https://raw.githubusercontent.com/Repcz/Tool/X/Egern/Rules/Telegram.yaml
