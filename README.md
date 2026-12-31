@@ -10,7 +10,7 @@ Loon / Egern 代理配置仓库。
 | 客户端 | 文件 | 说明 |
 |---|---|---|
 | Loon | `Loon_Config.lcf` | 主配置（插件见 `Loon Plugin/`） |
-| Egern | `Egern_Config.yaml` | IBL3ND-DNS 收敛版：只留 6 个地区组 + PROXY / AiTk节点 / 手动选择（+ 7 个隐藏应用组）；规则集沿用 IBL3ND；`Egern Plugin/` 去广告模块 + Sub-Store/BoxJs/ScriptHub 以 URL 引用；9 个小组件内联在 `scriptings(generic)` + 顶层 `widgets`（不走 modules，否则会留在「模块」分类） |
+| Egern | `Egern_Config.yaml` | IBL3ND-DNS 收敛版：只留 6 个地区组 + PROXY / AiTk节点 / 机场订阅 / 手动选择（+ 7 个隐藏应用组）；规则集沿用 IBL3ND；`Egern Plugin/` 去广告模块 + Sub-Store/BoxJs/ScriptHub 以 URL 引用；9 个小组件内联在 `scriptings(generic)` + 顶层 `widgets`（不走 modules，否则会留在「模块」分类） |
 
 ## 订阅链接
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern_Config.
 
 1. Loon → 配置 → 使用上方链接导入；Egern → 配置 → 使用 URL 导入。
 2. 订阅链接不入库，本机填写：
-   - Egern：添加订阅后节点落到「手动选择」（`default_subscription_group`），6 个地区组按节点名自动筛选。
+   - Egern：添加订阅后节点落到「机场订阅」（external 组，`default_subscription_group` 必须指向 external 组）；占位 URL 换成自己的订阅即可，6 个地区组按节点名自动筛选。
    - Loon：`[Remote Filter]` 按地区（香港/台湾/日本/韩国/新加坡/美国）自动分组节点。
 3. 小组件参数在配置里改：`widgets` 的 `weathercn` → `env.CITY`（默认 上海）、`oil-widget` → `env.OIL_REGION`（默认 上海）。
 4. `AppleWeatherEnhancer` / `PingMe` / `Siri.LLM` 三个模块是 Loon 脚本转的，未适配，默认 `enabled: false`。

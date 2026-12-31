@@ -1,6 +1,6 @@
 # Egern 主配置（IBL3ND-DNS 收敛版 + 本仓库 Egern Plugin 模块）
 # 骨架直接取自 IBL3ND/Egern 的 iBL3ND-DNS.yaml，只做收敛：
-#   策略组 208 → 16：可见 PROXY / AiTk节点 / 手动选择 / 6 地区组；隐藏应用组 TK/X/Ai/TG/IG/YT/DY
+#   策略组 208 → 17：可见 PROXY / AiTk节点 / 机场订阅(external) / 手动选择 / 6 地区组；隐藏应用组 TK/X/Ai/TG/IG/YT/DY
 #   PROXY、AiTk节点 的 policies 同步裁掉已删除的国家组
 #   DNS、规则集（Ai-Tk.yaml / direct.yaml / LAN.yaml / yfamilys 各应用规则）原样保留
 # 小组件：9 个 iBL3ND 小组件内联在 scriptings(generic) + 顶层 widgets（走 modules 会留在「模块」分类）；
@@ -11,8 +11,9 @@
 # 更新：2026-12-31
 #
 # 订阅：Egern → 配置 → 使用 URL 导入本文件；
-#   添加订阅时节点直接落到「手动选择」（default_subscription_group），
-#   6 个地区 smart 组从 手动选择 flatten + filter 筛选节点。
+#   添加订阅时节点落到「机场订阅」（external 组，default_subscription_group 必须指向 external 组；
+#   文档：default_subscription_group = 添加订阅时默认使用的外部策略组名称）；
+#   手动选择 = 机场订阅 flatten+filter，6 个地区 smart 组再按节点名筛。
 #
 ipv6: true
 allow_external_connections: true
@@ -83,9 +84,16 @@ policy_groups:
     flatten: true
     icon: https://iili.io/KjKWB5v.png
     hidden: false
+- external:
+    name: 机场订阅
+    type: select
+    urls:
+    - https://example.com/replace-with-your-subscription
+    filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
 - select:
     name: 手动选择
-    policies: []
+    policies:
+    - 机场订阅
     flatten: true
     filter: ^(?!.*(用户|邮箱|剩余|流量|套餐|到期|过期|重置|距离|官网|余额|账单|充值|续费|续约|购买|商店|订购|办理|退订|优惠|活动|赠送|积分|公告|通知|维护|失效|更新|防走失|迷路|客服|群)).*$
     block_quic: true
@@ -370,5 +378,5 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.beta.egern.yaml
   enabled: true
-default_subscription_group: 手动选择
+default_subscription_group: 机场订阅
 default_proxy_group: 手动选择
