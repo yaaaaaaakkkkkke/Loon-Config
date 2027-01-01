@@ -7,9 +7,9 @@
 #   已按用户要求删除 七星彩彩票(lottery) 与 机场订阅流量(sub-widget) 两个小组件
 #   中国天气网版无需 Key，天气城市、油价地区 = 上海
 # 插件：本仓库 Egern Plugin/ 的 15 个去广告模块以 URL 引用（依赖类 Block_HTTPDNS / BlockAdvertisers 排最前）；
-#   AppleWeatherEnhancer / PingMe / Siri.LLM 为 Loon 脚本转换、未适配，默认 enabled: false
+#   PingMe / Siri.LLM 为官方 Egern 模块（已启用）；AppleWeatherEnhancer 未适配、已从 modules 移除
 # 工具模块：Sub-Store / BoxJs / ScriptHub
-# 更新：2026-12-31
+# 更新：2027-01-01
 #
 # 订阅：Egern → 配置 → 使用 URL 导入本文件；
 #   添加订阅时节点落到「机场订阅」（external 组，default_subscription_group 必须指向 external 组；
@@ -341,8 +341,6 @@ modules:
   enabled: true
 - url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/Siri.LLM.yaml
   enabled: true
-- url: https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern%20Plugin/AppleWeatherEnhancer.yaml
-  enabled: false
 - url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
   compat_arguments:
     timeout: '500'

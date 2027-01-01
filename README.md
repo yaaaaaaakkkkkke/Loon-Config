@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/yaaaaaaakkkkkke/Loon-Config/main/Egern_Hybrid.
    - Egern：添加订阅后节点落到「机场订阅」（external 组，`default_subscription_group` 必须指向 external 组）；占位 URL 换成自己的订阅即可，6 个地区组按节点名自动筛选。
    - Loon：`[Remote Filter]` 按地区（香港/台湾/日本/韩国/新加坡/美国）自动分组节点。
 3. 小组件参数在配置里改：`widgets` 的 `weathercn` → `env.CITY`（默认 上海）、`oil-widget` → `env.OIL_REGION`（默认 上海）。
-4. `PingMe` / `WeTalk` / `Siri.LLM` 使用官方 Egern 模块（已启用）；`AppleWeatherEnhancer` 仍是 Loon 脚本转的、未适配，默认 `enabled: false`。
+4. `PingMe` / `WeTalk` / `Siri.LLM` 使用官方 Egern 模块（已启用）；`AppleWeatherEnhancer` 未适配，已不再在任何 Egern 配置的 `modules` 中引用。
 5. 图标库来自 [sooyaaabo/IconLibrary](https://github.com/sooyaaabo/IconLibrary)。
 6. `[MITM]` 不内置证书，按需自行配置 hostname 与证书。
 
